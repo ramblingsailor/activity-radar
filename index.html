@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Activity Radar: family events around Gloucester</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d2a2c;--muted:#5d6b6d;--line:#dcd9d0;--accent:#1f6f6b;--on-accent:#fff;--hi:#e8871e}
@@ -189,6 +190,8 @@ body.favs #when{opacity:.45}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script src="data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -284,16 +287,18 @@ const picker = flatpickr('#range', {mode:'range', minDate:TODAY, altInput:true, 
   onClose(dates) { if (dates.length) set({w:'custom', from:iso(dates[0]), to:iso(dates[dates.length-1]), fav:''}); }});
 
 const map = L.map('map').setView(home ? [home.lat, home.lon] : CENTRE, 10);
-// OpenStreetMap refuses tile requests with no Referer. A page opened straight from disk (file://) can't send one.
-// On this PC the images come through serve.py, so browser privacy settings can't get them refused.
-L.tileLayer(location.hostname === '127.0.0.1' ? '/tiles/{z}/{x}/{y}.png' : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, referrerPolicy:'strict-origin-when-cross-origin',
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})
-  .addTo(map);
-if (location.protocol === 'file:') {
-  const note = document.createElement('div');
-  note.id = 'filenote';
-  note.innerHTML = 'The map is blocked when this page is opened as a file. Close this tab and double-click <b>Open Activity Radar</b> in the activity radar folder.';
-  document.querySelector('main').before(note);
+// OpenStreetMap's own tile server refuses requests that don't say which page they're for, and some browser
+// privacy settings leave that out. On this PC serve.py fetches those images for us. Online there is no
+// relay, so the map comes from OpenFreeMap (same OpenStreetMap data, no key, no Referer needed).
+const osm = src => L.tileLayer(src, {maxZoom:18, referrerPolicy:'strict-origin-when-cross-origin',
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+map.setMaxZoom(18);
+if (location.hostname === '127.0.0.1') osm('/tiles/{z}/{x}/{y}.png').addTo(map);
+else {
+  try {
+    L.maplibreGL({style:'https://tiles.openfreemap.org/styles/bright',
+      attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  } catch { osm('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map); }  // no WebGL, or the library didn't load
 }
 const layer = L.layerGroup().addTo(map);
 let markers = {}, shown = [], inView = [];
