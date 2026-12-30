@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity Radar: family events around Gloucester</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2a2c;--muted:#5d6b6d;--line:#dcd9d0;--accent:#1f6f6b;--on-accent:#fff;--hi:#e8871e}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1b;--card:#1d2526;--ink:#e9eeed;--muted:#9fb0b1;--line:#334042;--accent:#5cc2b8;--on-accent:#0d1718;--hi:#f2a84b}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:18px;margin:0;display:inline}
+header small{color:var(--muted);margin-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+label{display:inline-flex;gap:5px;align-items:center;color:var(--muted)}
+input[type=search]{min-width:190px;flex:1;max-width:320px}
+#types button,#durs button{border-radius:999px;font-size:13px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}
+#types button{border-color:var(--c,var(--line))}
+#types button[aria-pressed=true]{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#fff}
+#types button[aria-pressed=true] svg{color:#fff}
+#types button[data-g]:not([data-g=""])[aria-pressed=false]{opacity:.5;text-decoration:line-through;border-style:dashed}
+.dates input{width:320px;max-width:100%;cursor:pointer}
+.key{color:var(--muted);font-size:13px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--muted);font-size:13px}
+.pin{background:none;border:0}
+.pin svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,44%) 1fr}
+#list{overflow-y:auto;padding:0 12px 30px}
+#map{height:100%;min-height:0;background:var(--line)}
+#count{margin:10px 2px;color:var(--muted)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px;position:sticky;top:0;background:var(--bg);padding:5px 2px;z-index:1}
+article{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+article.on{box-shadow:0 0 0 2px var(--hi)}
+article h3{margin:0 0 3px;font-size:15px;display:flex;gap:7px;align-items:center}
+article h3 svg{flex:none}
+.meta{color:var(--muted);font-size:13px}
+.tags{margin:5px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.links{margin-top:6px;display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+a{color:var(--accent)}
+.venue{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:0 8px 2px}
+.venue>header{background:none;border:0;padding:10px 4px 6px}
+.venue>header h2{position:static;background:none;text-transform:none;letter-spacing:0;color:var(--ink);font-size:16px;margin:0;padding:0}
+.venue article{border-width:1px 0 0 5px;border-radius:6px;margin:0;padding:8px 10px;border-left-color:var(--c)}
+#view{display:inline-flex;gap:4px;margin-left:10px}
+#view button{font-size:12px;padding:2px 9px}
+.empty{padding:30px 6px;text-align:center;color:var(--muted)}
+.phone{display:none}
+.leaflet-popup-content{max-height:210px;overflow-y:auto;color:#1d2a2c}
+.leaflet-popup-content a{color:#1f6f6b}
+.leaflet-popup-content .row{display:grid;grid-template-columns:12px 1fr;column-gap:6px;align-items:start;margin:5px 0;line-height:1.3}
+.leaflet-popup-content .row>:first-child{justify-self:center;margin:3px 0 0}
+.leaflet-popup-content .row small{display:block;color:#5d6b6d}
+.leaflet-popup-content .place small{display:inline;margin-left:6px;white-space:nowrap}
+.leaflet-popup-content b{display:block;margin-top:8px}
+.leaflet-popup-content b:first-child{margin-top:0}
+@media (max-width:800px){
+  main{grid-template-columns:1fr}
+  .phone{display:inline-block}
+  body:not(.showmap) #map{display:none}
+  body.showmap #list{display:none}
+  body:not(.filters) .more{display:none}
+  #types{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+  #types button{white-space:nowrap}
+  body.showmap #durs{display:flex}
+}
+/* compact top section */
+body>header{padding:6px 12px}
+h1{font-size:16px}
+header small{font-size:12px}
+body>header .row{gap:4px 6px;margin-top:4px}
+body>header button,body>header .dates input,body>header select,body>header input[type=search]{font-size:13px;padding:2px 8px;border-radius:7px}
+.dates input{width:250px}
+#types button,#durs button{font-size:12px;padding:1px 8px;gap:4px}
+.key,details>summary{font-size:12px}
+details{margin:0}
+details[open]{flex-basis:100%}
+.top{float:right;display:flex;gap:6px}
+@media (max-width:800px){
+  header small{display:none}
+  #when,#types{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #when>*,#types>*{flex:none}
+  .dates{order:-1}
+  .dates input{width:242px}
+}
+#homebox[hidden]{display:none}
+#mode{display:inline-flex;margin-left:12px;vertical-align:middle}
+body>header #mode button{border-radius:0;padding:2px 12px}
+#mode button:first-child{border-radius:7px 0 0 7px}
+#mode button:last-child{border-radius:0 7px 7px 0}
+body.places #when,body.places #durs,body:not(.places) #settings{display:none}
+#settings{margin-top:0}
+#postcode{width:150px;text-transform:uppercase}
+#postcode::placeholder{text-transform:none}
+body.picking #map{cursor:crosshair}
+.homepin{background:none;border:0;font-size:22px;line-height:24px;text-align:center;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff}
+#ages{display:flex;align-items:center;gap:8px}
+#agetext{display:inline-block;min-width:74px;color:inherit}
+.slider{position:relative;display:inline-block;width:170px;height:20px}
+.slider::before,.slider::after{content:'';position:absolute;top:8px;height:4px;border-radius:2px}
+.slider::before{left:0;right:0;background:var(--line)}
+.slider::after{left:calc(8px + (100% - 16px)*var(--lo));right:calc(8px + (100% - 16px)*(1 - var(--hi)));background:var(--accent)}
+.slider input{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;background:none;appearance:none;-webkit-appearance:none;pointer-events:none;z-index:2}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #fff;pointer-events:auto;cursor:pointer}
+.slider input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff;pointer-events:auto;cursor:pointer}
+@media (max-width:800px){body:not(.filters) #ages{display:none}.slider{width:200px;height:28px}.slider::before,.slider::after{top:12px}}
+@media (max-width:800px){body>header h1{display:none}#mode{margin-left:0}}
+#filenote{padding:8px 14px;background:#e8871e;color:#111;font-weight:600}
+main{grid-template-columns:var(--listw,minmax(340px,44%)) 8px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#split{cursor:col-resize;background:var(--line);touch-action:none;position:relative}
+#split::after{content:'';position:absolute;left:3px;top:calc(50% - 18px);width:2px;height:36px;background:var(--muted)}
+#split:hover,#split:focus-visible,#split.drag{background:var(--accent)}
+@media (max-width:800px){main{grid-template-columns:1fr}#split{display:none}}
+article h3 .star{margin-left:auto;flex:none;border:0;background:none;padding:0 2px;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+article h3 .star[aria-pressed=true]{background:none;border:0;color:#f2b01e}
+article h3 .name{flex:1}
+#btnFav[aria-pressed=true]{background:#f2b01e;border-color:#f2b01e;color:#1d2a2c}
+.pin.fav::after{content:'\2605';position:absolute;top:-10px;right:-7px;font-size:15px;line-height:1;color:#f2b01e;text-shadow:0 0 2px #000,0 0 1px #000;pointer-events:none}
+body.favs #when{opacity:.45}
+</style>
+</head>
+<body>
+<header>
+  <h1>Activity Radar</h1>
+  <span id="mode" role="group" aria-label="What to show"><button data-m="events">Events</button><button data-m="places">Places</button></span>
+  <button id="btnFav" aria-pressed="false" title="Show only the things you have starred">&#9733; Favourites</button>
+  <small id="built"></small>
+  <span class="top">
+    <button id="btnHome" aria-expanded="false">Set home</button>
+    <button class="phone" id="btnFilters" aria-pressed="false">Filters</button>
+    <button class="phone" id="btnMap" aria-pressed="false">Map</button>
+  </span>
+  <form class="row" id="homebox" hidden>
+    <input type="text" id="postcode" placeholder="Home postcode" aria-label="Home postcode" autocomplete="postal-code">
+    <button type="submit">Set</button>
+    <button type="button" id="pick">Tap the map</button>
+    <button type="button" id="locate">Use my location</button>
+    <button type="button" id="forget">Clear</button>
+    <span class="key" id="homemsg" role="status">Saved only in this browser.</span>
+  </form>
+  <div class="row" id="when">
+    <button data-w="today">Today</button>
+    <button data-w="weekend">This weekend</button>
+    <button data-w="week">Next 7 days</button>
+    <button data-w="month">Next 30 days</button>
+    <button data-w="feb">February half-term</button>
+    <button data-w="may">May half-term</button>
+    <button data-w="all">Everything</button>
+    <span class="dates"><input type="text" id="range" placeholder="All upcoming dates: pick a range" aria-label="Date range"></span>
+  </div>
+  <div class="row" id="types" aria-label="Categories shown: tap one to hide it, double-click to show only that one" title="Click to hide or show. Double-click to show only that one."></div>
+  <div class="row">
+  <div class="row more" id="durs" aria-label="How long it lasts"><span class="key">Shape shows length:</span></div>
+  <div class="row" id="settings" aria-label="Indoor or outdoor">
+    <button data-s="">Anywhere</button><button data-s="Indoor">Indoors</button><button data-s="Outdoor">Outdoors</button>
+  </div>
+  <div class="more" id="ages" role="group" aria-label="Age range">
+    <span class="key">Ages <b id="agetext"></b></span>
+    <span class="slider">
+      <input type="range" id="amin" min="0" max="18" step="1" aria-label="Youngest age">
+      <input type="range" id="amax" min="0" max="18" step="1" aria-label="Oldest age">
+    </span>
+  </div>
+  <details class="more"><summary>More filters</summary>
+    <div class="row">
+      <label>Within <select id="miles" title="Miles from home"><option value="">any distance</option><option>5</option><option>10</option><option>20</option><option>30</option><option>40</option></select> miles of home</label>
+      <label><input type="checkbox" id="free"> Free only</label>
+      <input type="search" id="q" placeholder="Search name or place" aria-label="Search">
+      <button id="reset">Reset all</button>
+    </div>
+  </details>
+  </div>
+</header>
+<main>
+  <section id="list" aria-live="polite"></section>
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize the list: drag, or use the arrow keys. Double-click to reset" tabindex="0"></div>
+  <div id="map"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plus = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const nice = s => day(s).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+const TODAY = iso(new Date());
+const PLACE_COLOURS = {'Play & activities':'#d81b60','Play parks & gardens':'#00838f','Woods, walks & country parks':'#827717','Farms & wildlife':'#2e7d32','Museums & history':'#795548',
+  'Castles, houses & gardens':'#8e44ad','Trains':'#d32f2f','Swimming':'#1565c0'};
+
+const GROUPS = {
+  'Theatre & shows':['Theatre','Show','Ice show','Music'], 'Farms & animals':['Farm park','Animals'],
+  'Trails & lights':['Trail','Light trail'], 'Museums & history':['History','Museum','Exhibition','Science centre'],
+  'Workshops & crafts':['Workshop','Craft','Family activity'], 'Outdoors & nature':['Nature','Outdoor play','Adventure'],
+  'Trains':['Steam train'], 'Seasonal, festivals & markets':['Seasonal','Festival','Country show','Market','Sale']
+};
+const COLOURS = {'Theatre & shows':'#8e44ad','Farms & animals':'#2e7d32','Trails & lights':'#c77700','Museums & history':'#795548',
+  'Workshops & crafts':'#d81b60','Outdoors & nature':'#00838f','Trains':'#d32f2f','Seasonal, festivals & markets':'#1565c0',Other:'#607d8b'};
+// Shape shows length, colour shows category.
+const DURS = {one:'One day', multi:'Several days', long:'Over a month'};
+const SHAPES = {one:'<circle cx="10" cy="10" r="7.5"/>', multi:'<rect x="3" y="3" width="14" height="14" rx="2"/>', long:'<path d="M10 1 19 10 10 19 1 10Z"/>'};
+const icon = (dur, colour, size=14) => `<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="color:${colour}" fill="currentColor" stroke="#fff" stroke-width="1.6" aria-hidden="true">${SHAPES[dur]}</svg>`;
+const durOf = e => e.start === e.end ? 'one' : (day(e.end)-day(e.start))/864e5 > 31 ? 'long' : 'multi';
+const groupOf = t => Object.keys(GROUPS).find(g => GROUPS[g].includes(t)) || 'Other';
+// Home is kept in this browser only, never in the page address, so shared links don't carry it.
+const CENTRE = [51.8642,-2.2382];  // Gloucester, until a home is set
+let home = null;
+try { home = JSON.parse(localStorage.getItem('radar.home')); } catch {}
+function ageRange(a) {
+  if (!a) return null;
+  if (/all/i.test(a)) return [0,99];
+  if (/month/i.test(a)) return [0,1];
+  let m;
+  if ((m = a.match(/under (\d+)/i))) return [0, m[1]-1];
+  if ((m = a.match(/(\d+)\s*-\s*(\d+)/))) return [+m[1], +m[2]];
+  if ((m = a.match(/(\d+)\+/))) return [+m[1], 99];
+  return null;
+}
+
+const EV = window.EVENTS.filter(e => e.end >= TODAY).map((e,i) => ({...e, i, group: groupOf(e.type),
+  range: ageRange(e.ages), free: /^free/i.test(e.cost), dur: durOf(e)}));
+
+// A name used at more than one venue (the pantomimes, say) gets its town added.
+const base = t => t.split(/ \(|:|,/)[0].toLowerCase();
+const venuesByName = {};
+for (const e of EV) (venuesByName[base(e.title)] ||= new Set()).add(e.venue);
+for (const e of EV) e.label = venuesByName[base(e.title)].size > 1 ? `${e.title} – ${e.town}` : e.title;
+const PL = (window.PLACES || []).map((p,i) => ({...p, i, place:true, title:p.name, label:p.name, venue:p.name, group:p.category,
+  range: ageRange(p.ages), free: /^free/i.test(p.cost), dur:'one'}));
+const isPlaces = () => S.m === 'places';
+// Favourites, like home, are kept in this browser only and never put in the page address.
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('radar.favs')) || []); } catch {}
+const favKey = e => e.place ? `p|${e.title}|${e.town}` : `e|${e.title}|${e.venue}|${e.start}`;
+const isFav = e => favs.has(favKey(e));
+const star = e => `<button class="star" data-fav aria-pressed="${isFav(e)}" aria-label="Favourite" title="${isFav(e) ? 'Remove from favourites' : 'Add to favourites'}">${isFav(e) ? '&#9733;' : '&#9734;'}</button>`;
+const colour = e => (e.place ? PLACE_COLOURS : COLOURS)[e.group] || COLOURS.Other;
+
+function preset(w) {
+  const t = day(TODAY), dow = t.getDay();
+  if (w === 'today') return [TODAY, TODAY];
+  if (w === 'weekend') { const sat = dow === 0 ? t : plus(t, 6-dow); return [iso(sat), iso(dow === 0 ? t : plus(sat,1))]; }
+  if (w === 'week') return [TODAY, iso(plus(t,6))];
+  if (w === 'month') return [TODAY, iso(plus(t,29))];
+  if (w === 'feb') return ['2027-02-13', '2027-02-21'];
+  if (w === 'may') return ['2027-05-29', '2027-06-06'];
+  return [TODAY, ''];
+}
+
+const DEFAULTS = {w:'month', from:'', to:'', amin:'0', amax:'18', miles:'', free:'', q:'', hide:'', dur:'', group:'venue', m:'events', phide:'', s:'', fav:''};
+let S = {...DEFAULTS, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))};
+
+$('built').textContent = 'Family days out around Gloucester · updated ' + nice(window.BUILT);
+const chip = (box, key, value, html) => {
+  const b = document.createElement('button'); b.innerHTML = html; b.dataset[key] = value; $(box).append(b); return b;
+};
+// Events and places have their own category buttons, rebuilt on switching.
+let chipsFor = null;
+function chips() {
+  if (chipsFor === S.m) return;
+  chipsFor = S.m; $('types').textContent = '';
+  const set = isPlaces() ? PLACE_COLOURS : COLOURS, data = isPlaces() ? PL : EV;
+  chip('types', 'g', '', 'All');
+  for (const g of Object.keys(set).filter(g => data.some(e => e.group === g)))
+    chip('types', 'g', g, icon('one', set[g], 13) + esc(g)).style.setProperty('--c', set[g]);
+}
+for (const [k,label] of Object.entries(DURS)) chip('durs', 'd', k, icon(k, 'var(--muted)') + label);
+
+const picker = flatpickr('#range', {mode:'range', minDate:TODAY, altInput:true, altFormat:'D j M Y', dateFormat:'Y-m-d',
+  locale:{firstDayOfWeek:1, rangeSeparator:'  to  '},
+  onClose(dates) { if (dates.length) set({w:'custom', from:iso(dates[0]), to:iso(dates[dates.length-1]), fav:''}); }});
+
+const map = L.map('map').setView(home ? [home.lat, home.lon] : CENTRE, 10);
+// OpenStreetMap refuses tile requests with no Referer. A page opened straight from disk (file://) can't send one.
+// On this PC the images come through serve.py, so browser privacy settings can't get them refused.
+L.tileLayer(location.hostname === '127.0.0.1' ? '/tiles/{z}/{x}/{y}.png' : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, referrerPolicy:'strict-origin-when-cross-origin',
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})
+  .addTo(map);
+if (location.protocol === 'file:') {
+  const note = document.createElement('div');
+  note.id = 'filenote';
+  note.innerHTML = 'The map is blocked when this page is opened as a file. Close this tab and double-click <b>Open Activity Radar</b> in the activity radar folder.';
+  document.querySelector('main').before(note);
+}
+const layer = L.layerGroup().addTo(map);
+let markers = {}, shown = [], inView = [];
+// Once someone zooms or pans, the list follows that area and filters stop moving the map.
+let area = null, fitting = false;
+
+function origin() { return home ? [home.lat, home.lon] : CENTRE; }
+function milesTo(e) {
+  if (e.lat == null) return null;
+  const [a,b] = origin(), r = Math.PI/180;
+  const h = Math.sin((e.lat-a)*r/2)**2 + Math.cos(a*r)*Math.cos(e.lat*r)*Math.sin((e.lon-b)*r/2)**2;
+  return 7917.5 * Math.asin(Math.sqrt(h));
+}
+
+function filtered(from, to) {
+  const q = S.q.trim().toLowerCase(), hidden = S.hide.split('|'), durs = S.dur ? S.dur.split('|') : [];
+  return EV.filter(e => (S.fav ? isFav(e) : e.end >= from && (!to || e.start <= to))
+    && (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
+    && (!S.free || e.free) && (!durs.length || durs.includes(e.dur))
+    && !hidden.includes(e.group)
+    && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
+    && (!q || `${e.title} ${e.venue} ${e.town}`.toLowerCase().includes(q)));
+}
+
+function filteredPlaces() {
+  const q = S.q.trim().toLowerCase(), hidden = S.phide.split('|');
+  return PL.filter(e => (!S.fav || isFav(e)) && (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
+    && (!S.free || e.free) && !hidden.includes(e.group)
+    && (!S.s || e.setting === S.s || e.setting === 'Indoor & outdoor')
+    && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
+    && (!q || `${e.title} ${e.town} ${e.group} ${e.notes}`.toLowerCase().includes(q)));
+}
+
+function placeCard(e) {
+  const tags = [e.ages ? 'Ages ' + e.ages.replace(/^All ages$/i,'all') + (e.est ? ' (our estimate)' : '') : 'Age not stated',
+    e.cost === 'Paid' ? 'Paid entry' : e.cost === 'Check' ? 'Check cost' : e.cost, e.setting, e.group];
+  return `<article data-i="${e.i}" tabindex="0" style="--c:${colour(e)}"><h3>${icon('one', colour(e))}<span class="name">${esc(e.label)}</span>${star(e)}</h3>
+    <div class="meta">${esc(e.town)}${away(milesTo(e))}</div>
+    ${e.notes ? `<div class="meta">${esc(e.notes)}</div>` : ''}
+    <div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="links">${e.url ? `<a href="${safe(e.url)}" target="_blank" rel="noopener">Website</a>` : ''}
+      ${directions(e)}
+      ${e.events ? `<a href="#" data-ev="${esc(e.venue)}">${e.events} upcoming event${e.events === 1 ? '' : 's'}</a>` : ''}</div></article>`;
+}
+
+function when(e) {
+  const t = e.time ? `, ${e.time}${e.until ? '–'+e.until : ''}` : '';
+  return e.start === e.end ? nice(e.start) + t : `${nice(e.start)} to ${nice(e.end)}${t}`;
+}
+function calLink(e) {
+  const d = s => s.replace(/-/g,'');
+  let dates;
+  if (e.time && e.start === e.end) {
+    const [h,m] = e.time.split(':'), end = e.until || `${String(+h+1).padStart(2,'0')}:${m}`;
+    dates = `${d(e.start)}T${h}${m}00/${d(e.start)}T${end.replace(':','')}00`;
+  } else dates = `${d(e.start)}/${d(iso(plus(day(e.end),1)))}`;
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams(
+    {action:'TEMPLATE', text:e.title, dates, ctz:'Europe/London', location:`${e.venue}, ${e.town}`, details:e.url});
+}
+const safe = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
+
+function card(e, inVenue) {
+  const mi = milesTo(e);
+  const tags = [e.ages ? 'Ages ' + e.ages.replace(/^All ages$/i,'all') + (e.est ? ' (our estimate)' : '') : 'Age not stated', e.cost || 'Check cost', e.group];
+  return `<article data-i="${e.i}" tabindex="0" style="--c:${colour(e)}"><h3>${icon(e.dur, colour(e))}<span class="name">${esc(e.label)}</span>${star(e)}</h3>
+    <div class="meta">${esc(when(e))}${e.dur === 'one' ? '' : ' · selected days may apply'}</div>
+    ${inVenue ? '' : `<div class="meta">${esc(e.venue)}, ${esc(e.town)}${away(mi)}</div>`}
+    ${e.notes ? `<div class="meta">${esc(e.notes)}</div>` : ''}
+    <div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="links"><a href="${safe(e.url)}" target="_blank" rel="noopener">Details</a>
+      <a href="${esc(calLink(e))}" target="_blank" rel="noopener">Add to my calendar</a>
+      ${inVenue ? '' : directions(e)}</div></article>`;
+}
+const away = mi => mi == null ? '' : ` · ${mi < 1 ? 'under 1 mile' : Math.round(mi) + (Math.round(mi) === 1 ? ' mile' : ' miles')}`;
+const directions = e => e.lat == null ? '' : `<a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener">Directions</a>`;
+
+// Venues nearest home first; within a venue, by date with long runs last.
+const far = e => milesTo(e) ?? 9999;
+function byVenue(from) {
+  const groups = new Map();
+  for (const e of inView) { const k = e.venue + '|' + e.town; groups.has(k) || groups.set(k, []); groups.get(k).push(e); }
+  return [...groups.values()].sort((a,b) => far(a[0]) - far(b[0]) || a[0].venue.localeCompare(b[0].venue)).map(list => {
+    const v = list[0];
+    list.sort((a,b) => (a.dur === 'long') - (b.dur === 'long') || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+    return `<section class="venue"><header><h2>${esc(v.venue)}</h2>
+      <div class="meta">${esc(v.town)}${away(milesTo(v))} · ${list.length} event${list.length === 1 ? '' : 's'}</div>
+      <div class="links">${directions(v)}</div></header>${list.map(e => card(e, true)).join('')}</section>`;
+  }).join('');
+}
+
+const aged = () => S.amin !== DEFAULTS.amin || S.amax !== DEFAULTS.amax;
+function ageSlider() {
+  const lo = +S.amin, hi = +S.amax, name = a => a === 0 ? 'under 1' : a;
+  $('amin').value = lo; $('amax').value = hi;
+  $('amin').style.zIndex = lo > 9 ? 3 : 1;  // so two handles together can still be pulled apart
+  $('agetext').textContent = !aged() ? 'any' : lo === hi ? name(lo) : `${name(lo)} to ${hi}`;
+  const slider = $('amin').parentNode.style;
+  slider.setProperty('--lo', lo/18); slider.setProperty('--hi', hi/18);
+}
+
+function render() {
+  chips();
+  document.body.classList.toggle('places', isPlaces());
+  for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === S.m);
+  for (const b of $('settings').children) b.setAttribute('aria-pressed', b.dataset.s === S.s);
+  const hide = isPlaces() ? S.phide : S.hide;
+  const [from, to] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
+  if (to) picker.setDate([from, to], false); else picker.clear(false);
+  ageSlider();
+  document.body.classList.toggle('favs', !!S.fav && !isPlaces());
+  $('btnFav').setAttribute('aria-pressed', !!S.fav);
+  const starred = (isPlaces() ? PL : EV).filter(isFav).length;
+  $('btnFav').innerHTML = `&#9733; Favourites${starred ? ` (${starred})` : ''}`;
+  for (const k of ['miles','q']) if ($(k).value !== S[k]) $(k).value = S[k];
+  $('free').checked = !!S.free;
+  for (const b of $('when').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === S.w);
+  for (const b of $('types').children) b.setAttribute('aria-pressed', b.dataset.g ? !hide.split('|').includes(b.dataset.g) : !hide);
+  for (const b of $('durs').querySelectorAll('button')) b.setAttribute('aria-pressed', S.dur.split('|').includes(b.dataset.d));
+
+  shown = isPlaces() ? filteredPlaces().sort((a,b) => far(a) - far(b) || a.title.localeCompare(b.title))
+    : filtered(from, to).sort((a,b) => (a.start < from ? from : a.start).localeCompare(b.start < from ? from : b.start)
+    || far(a) - far(b) || a.time.localeCompare(b.time) || a.title.localeCompare(b.title));
+  pins(!area);
+  list();
+  const changed = Object.fromEntries(Object.entries(S).filter(([k,v]) => v !== DEFAULTS[k]));
+  history.replaceState(null, '', '#' + new URLSearchParams(changed));
+}
+
+function list() {
+  const [from] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
+  inView = area ? shown.filter(e => e.lat != null && area.contains([e.lat, e.lon])) : shown;
+  const none = S.fav && !(isPlaces() ? PL : EV).some(isFav) ? 'No favourites yet. Turn off Favourites, then tap the &#9734; on anything you want to keep.' : '';
+  if (isPlaces()) {
+    let html = `<div id="count">${area ? `${inView.length} of ${shown.length} places, in the map area` : `${shown.length} ${S.fav ? 'favourite ' : ''}place${shown.length === 1 ? '' : 's'}`} (ages are mostly our estimates)
+      ${area ? '<span id="view"><button data-all>Show all</button></span>' : ''}
+      <div class="key">Nearest first, from ${home ? esc(home.label) : 'central Gloucester (set your home above)'}. Check opening times before you go.</div></div>`;
+    html += inView.map(placeCard).join('');
+    if (!inView.length) html += `<div class="empty">${none || (shown.length ? 'Nothing in this part of the map. Zoom out or press Show all.' : 'Nothing matches. Pick a category, or press Reset under More filters.')}</div>`;
+    $('list').innerHTML = html;
+    return;
+  }
+  let html = `<div id="count">${area ? `${inView.length} of ${shown.length} events, in the map area` : `${shown.length} ${S.fav ? 'favourite ' : ''}event${shown.length === 1 ? '' : 's'}${S.fav ? ', any date' : ''}`}${aged() ? ' (some ages are our estimates)' : ''}
+    <span id="view"><button data-v="venue" aria-pressed="${S.group === 'venue'}">By venue</button><button data-v="date" aria-pressed="${S.group === 'date'}">By date</button>${area ? '<button data-all>Show all</button>' : ''}</span>
+    <div class="key">Nearest first, from ${home ? esc(home.label) : 'central Gloucester (set your home above)'}</div></div>`;
+  if (S.group === 'venue') html += byVenue(from);
+  else {
+    let head = '';
+    for (const e of inView.filter(e => e.dur !== 'long')) {
+      const first = e.start < from ? from : e.start;
+      const h = first === TODAY ? 'Today' : nice(first);
+      if (h !== head) { html += `<h2>${h}</h2>`; head = h; }
+      html += card(e);
+    }
+    const long = inView.filter(e => e.dur === 'long').sort((a,b) => far(a) - far(b) || a.end.localeCompare(b.end));
+    if (long.length) html += '<h2>On for more than a month</h2>' + long.map(e => card(e)).join('');
+  }
+  if (shown.length && !inView.length) html += '<div class="empty">No venues in this part of the map. Zoom out or press Show all.</div>';
+  if (!shown.length) html += `<div class="empty">${none || 'Nothing matches. Pick a category, try a longer date window or press Reset.'}</div>`;
+  $('list').innerHTML = html;
+}
+
+function ring(list) {
+  let done = 0;
+  const count = {};
+  for (const e of list) count[e.group] = (count[e.group] || 0) + 1;
+  const set = list[0].place ? PLACE_COLOURS : COLOURS;
+  const arcs = Object.entries(count).map(([g,n]) => {
+    const part = 100*n/list.length, arc = `<circle cx="18" cy="18" r="13" fill="none" stroke="${set[g]}" stroke-width="7" pathLength="100" stroke-dasharray="${part} ${100-part}" stroke-dashoffset="${-done}" transform="rotate(-90 18 18)"/>`;
+    done += part; return arc;
+  }).join('');
+  return `<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#fff"/>${arcs}<text x="18" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2a2c">${list.length}</text></svg>`;
+}
+
+// A compact list, one row each, grouped by venue when a marker covers several.
+function venueHtml(list) {
+  if (list[0].place) return [...list].sort((a,b) => a.title.localeCompare(b.title)).map(x =>
+    `<div class="row place">${icon('one', colour(x), 10)}<div>${isFav(x) ? '&#9733; ' : ''}${x.url ? `<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<small>${away(milesTo(x)).replace(' · ', '')}</small></div></div>`).join('');
+  const at = {};
+  for (const e of list) (at[e.venue] ||= []).push(e);
+  return Object.entries(at).map(([name, items]) => `<b>${esc(name)}</b>` + items.sort((a,b) => a.start.localeCompare(b.start)).map(x =>
+    `<div class="row">${icon(x.dur, COLOURS[x.group], 10)}<div>${isFav(x) ? '&#9733; ' : ''}<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a><small>${esc(when(x))}</small></div></div>`).join('')).join('');
+}
+let venues = {};
+
+function pins(refit) {
+  venues = {};
+  for (const e of shown) if (e.lat != null) (venues[`${e.lat},${e.lon}`] ||= []).push(e);
+  const pts = Object.values(venues).map(l => [l[0].lat, l[0].lon]);
+  map.invalidateSize();
+  if (refit && pts.length && map.getSize().x) {
+    fitting = true; map.fitBounds(L.latLngBounds(pts).pad(.12), {maxZoom:12, animate:false}); fitting = false;
+  }
+  draw();
+}
+
+// Venues closer than a marker's width at this zoom share one marker.
+function draw() {
+  layer.clearLayers(); markers = {};
+  const z = map.getZoom(), groups = [];
+  for (const [key, list] of Object.entries(venues).sort((a,b) => b[1].length - a[1].length)) {
+    const at = map.project([list[0].lat, list[0].lon], z);
+    const g = z < 16 && groups.find(g => g.at.distanceTo(at) < 30);
+    g ? g.items.push([key, list]) : groups.push({at, items:[[key, list]]});
+  }
+  for (const {items} of groups) {
+    const list = items.flatMap(x => x[1]), v = list[0], many = list.length > 1, near = items.length > 1;
+    const title = v.place ? (many ? `${list.length} places nearby: click to list` : `${v.venue}: ${v.group}`)
+      : near ? `${list.length} events at ${items.length} venues nearby: click to list`
+      : many ? `${v.venue}: ${list.length} events` : `${v.venue}: ${v.group}, ${DURS[v.dur].toLowerCase()}`;
+    const m = L.marker([v.lat, v.lon], {title, icon: L.divIcon({className: list.some(isFav) ? 'pin fav' : 'pin', html: many ? ring(list) : icon(v.dur, colour(v), 20),
+      iconSize: many ? [30,30] : [20,20], popupAnchor:[0, many ? -15 : -10]})}).addTo(layer);
+    m.bindPopup(venueHtml(list), {maxHeight:260, minWidth:270});
+    for (const [key] of items) markers[key] = m;
+  }
+  if (home) L.marker([home.lat, home.lon], {title:'Home', zIndexOffset:1000,
+    icon: L.divIcon({className:'homepin', html:'&#8962;', iconSize:[24,24]})}).addTo(layer);
+}
+
+function select(card) {
+  const e = shown.find(x => x.i === +card.dataset.i);
+  if (!e || e.lat == null) return;
+  document.querySelectorAll('article.on').forEach(a => a.classList.remove('on'));
+  card.classList.add('on');
+  if (map.getSize().x) L.popup({maxHeight:260, offset:[0,-10]}).setLatLng([e.lat, e.lon]).setContent(venueHtml(venues[`${e.lat},${e.lon}`])).openOn(map);
+}
+
+const set = patch => { Object.assign(S, patch); render(); };
+$('when').addEventListener('click', ev => { const w = ev.target.dataset.w; if (w) set({w, from:'', to:'', fav:''}); });
+$('btnFav').addEventListener('click', () => { area = null; map.closePopup(); set({fav:S.fav ? '' : '1'}); $('list').scrollTop = 0; });
+$('miles').addEventListener('change', () => set({miles:$('miles').value}));
+// The handles can't pass each other; dragging one into the other stops there.
+$('amin').addEventListener('input', () => set({amin:String(Math.min(+$('amin').value, +S.amax))}));
+$('amax').addEventListener('input', () => set({amax:String(Math.max(+$('amax').value, +S.amin))}));
+for (const k of ['free']) $(k).addEventListener('change', () => set({[k]:$(k).checked ? '1' : ''}));
+$('q').addEventListener('input', () => set({q:$('q').value}));
+function toggle(key, value) {
+  if (!value) return set({[key]:''});
+  const t = new Set(S[key] ? S[key].split('|') : []); t.has(value) ? t.delete(value) : t.add(value);
+  set({[key]:[...t].join('|')});
+}
+// All switches everything on, or everything off if it is all on already. Double-clicking a category
+// that was on shows only that one (the first of the two clicks has toggled it off by then).
+let wasOn = null;
+$('types').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const key = isPlaces() ? 'phide' : 'hide', g = b.dataset.g, hidden = S[key].split('|').filter(Boolean);
+  const all = [...$('types').children].map(x => x.dataset.g).filter(Boolean);
+  if (!g) return set({[key]: hidden.length ? '' : all.join('|')});
+  if (ev.detail === 2 && wasOn === g) return set({[key]: all.filter(x => x !== g).join('|')});
+  if (ev.detail < 2) wasOn = hidden.includes(g) ? null : g;
+  toggle(key, g);
+});
+$('settings').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) set({s:b.dataset.s}); });
+// Switching view keeps home, ages and the free and distance filters, and refits the map.
+$('mode').addEventListener('click', ev => { const m = ev.target.dataset.m; if (!m || m === S.m) return; area = null; map.closePopup(); set({m, q:''}); $('list').scrollTop = 0; });
+$('durs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) toggle('dur', b.dataset.d); });
+$('reset').addEventListener('click', () => { S = {...DEFAULTS, m:S.m}; area = null; render(); });
+map.on('zoomend', () => { if (!fitting) draw(); });
+// dragend and zoomend are the viewer's own moves; a popup nudging the map fires neither.
+map.on('dragend zoomend', () => { if (fitting || !map.getSize().x) return; area = map.getBounds(); list(); $('list').scrollTop = 0; });
+$('list').addEventListener('click', ev => {
+  const at = ev.target.dataset.ev;
+  if (at != null) { ev.preventDefault(); area = null; map.closePopup(); set({m:'events', w:'all', from:'', to:'', q:at, hide:'', dur:'', fav:''}); $('list').scrollTop = 0; return; }
+  const fb = ev.target.closest('[data-fav]');
+  if (fb) {
+    const e = shown.find(x => x.i === +fb.closest('article').dataset.i), k = favKey(e), at = $('list').scrollTop;
+    favs.has(k) ? favs.delete(k) : favs.add(k);
+    try { localStorage.setItem('radar.favs', JSON.stringify([...favs])); } catch {}
+    render(); $('list').scrollTop = at; return;
+  }
+  if (ev.target.dataset.v) return set({group:ev.target.dataset.v});
+  if ('all' in ev.target.dataset) { area = null; return render(); } const c = ev.target.closest('article'); if (c && !ev.target.closest('a')) select(c); });
+$('list').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('article')) select(ev.target); });
+$('btnFilters').addEventListener('click', () => $('btnFilters').setAttribute('aria-pressed', document.body.classList.toggle('filters')));
+$('btnMap').addEventListener('click', () => {
+  const on = document.body.classList.toggle('showmap');
+  $('btnMap').setAttribute('aria-pressed', on); $('btnMap').textContent = on ? 'List' : 'Map';
+  pins(!area);
+});
+const say = t => $('homemsg').textContent = t;
+function setHome(lat, lon, label) {
+  home = lat == null ? null : {lat:+lat.toFixed(4), lon:+lon.toFixed(4), label};
+  try { home ? localStorage.setItem('radar.home', JSON.stringify(home)) : localStorage.removeItem('radar.home'); } catch {}
+  say(home ? `Home set to ${label}. Saved only in this browser.` : 'Home cleared.');
+  if (home) { $('homebox').hidden = true; $('btnHome').setAttribute('aria-expanded', false); }
+  picking(false); area = null; render(); $('list').scrollTop = 0;
+}
+function picking(on) { document.body.classList.toggle('picking', on); }
+$('btnHome').addEventListener('click', () => {
+  $('homebox').hidden = !$('homebox').hidden; $('btnHome').setAttribute('aria-expanded', !$('homebox').hidden);
+  picking(false); map.invalidateSize();
+});
+$('homebox').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const pc = $('postcode').value.trim().toUpperCase(); if (!pc) return;
+  say('Looking up…');
+  try {
+    const r = await fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(pc));
+    if (!r.ok) return say('Postcode not found. Check it, or tap the map instead.');
+    const {result} = await r.json();
+    setHome(result.latitude, result.longitude, result.postcode);
+  } catch { say('Could not look that up. Tap the map instead.'); }
+});
+$('pick').addEventListener('click', () => {
+  picking(true); say('Tap your home on the map.');
+  if (!map.getSize().x) $('btnMap').click();  // phone: the map is hidden behind the list
+});
+map.on('click', ev => { if (document.body.classList.contains('picking')) setHome(ev.latlng.lat, ev.latlng.lng, 'the point you tapped'); });
+$('locate').addEventListener('click', () => {
+  say('Finding you…');
+  navigator.geolocation.getCurrentPosition(p => setHome(p.coords.latitude, p.coords.longitude, 'your location'),
+    () => say('Location is not available. Use a postcode or tap the map.'));
+});
+$('forget').addEventListener('click', () => { $('postcode').value = ''; setHome(null); });
+
+// The list width is remembered in this browser; the list and the map each keep a usable minimum.
+function listWidth(w) {
+  const main = document.querySelector('main');
+  if (w == null) main.style.removeProperty('--listw');
+  else main.style.setProperty('--listw', Math.round(Math.max(260, Math.min(w, main.clientWidth - 248))) + 'px');
+  map.invalidateSize();
+}
+const keepWidth = () => { try {
+  const v = document.querySelector('main').style.getPropertyValue('--listw');
+  v ? localStorage.setItem('radar.listw', parseInt(v)) : localStorage.removeItem('radar.listw');
+} catch {} };
+$('split').addEventListener('pointerdown', ev => { ev.preventDefault(); $('split').setPointerCapture(ev.pointerId); $('split').classList.add('drag'); });
+$('split').addEventListener('pointermove', ev => { if ($('split').classList.contains('drag')) listWidth(ev.clientX - 4); });
+$('split').addEventListener('lostpointercapture', () => { $('split').classList.remove('drag'); keepWidth(); });
+$('split').addEventListener('dblclick', () => { listWidth(null); keepWidth(); });
+$('split').addEventListener('keydown', ev => {
+  const step = {ArrowLeft:-20, ArrowRight:20}[ev.key];
+  if (step) { ev.preventDefault(); listWidth($('list').offsetWidth + step); keepWidth(); }
+});
+try { const w = +localStorage.getItem('radar.listw'); if (w) listWidth(w); } catch {}
+render();
+</script>
+</body>
+</html>
