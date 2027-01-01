@@ -108,8 +108,19 @@ body.picking #map{cursor:crosshair}
   #controls{gap:8px}
   #head{padding:10px 16px 6px}
 }
+#title{display:inline-flex;align-items:center;gap:4px}
+.help{border:0;background:none;padding:0;width:34px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+#helpbox{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow-y:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0 20px 14px;font-size:14px}
+#helpbox::backdrop{background:rgba(0,0,0,.5)}
+#helpbox form{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px}
+#helpbox h2{position:static;margin:0;padding:0;background:none;text-transform:none;letter-spacing:0;font-size:19px;color:var(--ink)}
+#helpbox h3{font-size:14px;margin:14px 0 4px}
+#helpbox ul{margin:0;padding-left:18px}
+#helpbox li{margin:4px 0}
 @media (max-width:800px){
+  #title{display:none}
   button{min-height:40px}
+  #topbar .help{width:40px}
   main{display:block;position:relative}
   #split{display:none}
   #map{position:absolute;inset:0}
@@ -153,7 +164,7 @@ body.picking #map{cursor:crosshair}
   <aside id="panel">
     <button id="grab" aria-label="Make the list bigger or smaller"></button>
     <div id="head">
-      <h1>Activity Radar</h1>
+      <span id="title"><h1>Activity Radar</h1><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button></span>
       <span id="headline" aria-live="polite"></span>
       <span id="mode" role="group" aria-label="What to show"><button data-m="events">Events</button><button data-m="places">Places</button></span>
       <small id="built"></small>
@@ -206,9 +217,33 @@ body.picking #map{cursor:crosshair}
   </aside>
   <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize the list: drag, or use the arrow keys. Double-click to reset" tabindex="0"></div>
   <div id="map"></div>
-  <div id="topbar"><button id="whenbtn"></button><button id="btnFilters" aria-expanded="false">Filters</button></div>
+  <div id="topbar"><button id="whenbtn"></button><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button><button id="btnFilters" aria-expanded="false">Filters</button></div>
   <div id="chiprow"></div>
 </main>
+<dialog id="helpbox" aria-labelledby="helptitle">
+  <form method="dialog"><h2 id="helptitle">How it works</h2><button aria-label="Close">&#10005;</button></form>
+  <p>Family events and places to go within about 60 km of Gloucester, gathered from public websites and OpenStreetMap.</p>
+  <h3>Find things</h3>
+  <ul>
+    <li><b>Events</b> are special or limited-run things. <b>Places</b> are days out you can visit any time.</li>
+    <li>Choose dates with the quick buttons or your own range. On a phone, tap the date bar or <b>Filters</b>.</li>
+    <li>Tap a category to hide it. Double-tap to show only that one. <b>All</b> switches them all on or off.</li>
+    <li>Filter by age, distance, free entry and more under <b>Filters</b> or <b>More filters</b>.</li>
+  </ul>
+  <h3>Map and list</h3>
+  <ul>
+    <li>Colour shows the category. A circle is one day, a square several days, a diamond over a month.</li>
+    <li>A numbered marker is several things close together: tap it to list them.</li>
+    <li>Move or zoom the map and the list follows. <b>Show all</b> brings everything back.</li>
+    <li>On a phone, drag the bar above the list, or tap it, to make the list bigger. Tap a card to find it on the map.</li>
+  </ul>
+  <h3>Make it yours</h3>
+  <ul>
+    <li>Tap &#9734; to keep a favourite, and <b>Favourites</b> to see only those.</li>
+    <li><b>Set home</b> puts the nearest first. Favourites and home are saved only in this browser. A postcode you type is looked up using postcodes.io.</li>
+  </ul>
+  <p><b>Check before you go.</b> Dates, times and prices can change, many ages are our estimates, and some events run on selected days only.</p>
+</dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
@@ -725,6 +760,8 @@ function summary() {
   $('btnFilters').textContent = n ? `Filters · ${n}` : 'Filters';
   $('apply').textContent = `Show ${shown.length} ${noun}${shown.length === 1 ? '' : 's'}`;
 }
+for (const b of document.querySelectorAll('[data-help]')) b.addEventListener('click', () => $('helpbox').showModal());
+$('helpbox').addEventListener('click', ev => { if (ev.target === $('helpbox')) $('helpbox').close(); });  // a tap outside closes it
 $('whenbtn').addEventListener('click', () => showFilters(true));
 $('btnFilters').addEventListener('click', () => showFilters(true));
 $('closeFilters').addEventListener('click', () => showFilters(false));
