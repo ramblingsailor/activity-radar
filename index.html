@@ -200,11 +200,11 @@ body.typed #when{opacity:.45}
       <div id="sheethead"><b>Filters</b><span class="row"><button data-reset>Reset</button><button id="closeFilters" aria-label="Close filters">&#10005;</button></span></div>
       <div class="row" id="when">
     <button data-w="today">Today</button>
+    <button data-w="tomorrow">Tomorrow</button>
     <button data-w="weekend">This weekend</button>
     <button data-w="week">Next 7 days</button>
     <button data-w="month">Next 30 days</button>
     <button data-w="feb">Feb half-term</button>
-    <button data-w="may">May half-term</button>
     <button data-w="all">Everything</button>
     <span class="dates"><input type="text" id="range" placeholder="All upcoming dates: pick a range" aria-label="Date range"></span>
   </div>
@@ -376,10 +376,11 @@ const isFav = e => favs.has(favKey(e));
 const star = e => `<button class="star" data-fav aria-pressed="${isFav(e)}" aria-label="Favourite" title="${isFav(e) ? 'Remove from favourites' : 'Add to favourites'}">${isFav(e) ? '&#9733;' : '&#9734;'}</button>`;
 const colour = e => COLOURS[e.group] || COLOURS.Other;
 
-const HALF_TERMS = {feb:['2027-02-13', '2027-02-21'], may:['2027-05-29', '2027-06-06']};
+const HALF_TERMS = {feb:['2027-02-13', '2027-02-21']};
 function preset(w) {
   const t = day(TODAY), dow = t.getDay();
   if (w === 'today') return [TODAY, TODAY];
+  if (w === 'tomorrow') return [iso(plus(t,1)), iso(plus(t,1))];
   if (w === 'weekend') { const sat = dow === 0 ? t : plus(t, 6-dow); return [iso(sat), iso(dow === 0 ? t : plus(sat,1))]; }
   if (w === 'week') return [TODAY, iso(plus(t,6))];
   if (w === 'month') return [TODAY, iso(plus(t,29))];
@@ -548,7 +549,7 @@ function ageSlider() {
 }
 
 function render() {
-  if (over(S.w)) S.w = DEFAULTS.w;
+  if (!WHEN[S.w] || over(S.w)) S.w = DEFAULTS.w;  // an old link, or a half-term that has passed
   if (S.q) document.body.classList.add('searching');  // so a filled-in search can always be seen and cleared
   chips();
   document.body.classList.toggle('places', !showEvents());
@@ -857,7 +858,7 @@ function placeChips() {
   const home = narrow.matches && !document.body.classList.contains('filters') ? $('chiprow') : $('typeslot');
   if ($('chips').parentNode !== home) home.append($('chips'));
 }
-const WHEN = {today:'Today', weekend:'This weekend', week:'Next 7 days', month:'Next 30 days', feb:'February half-term', may:'May half-term', all:'Everything', custom:'Chosen dates'};
+const WHEN = {today:'Today', tomorrow:'Tomorrow', weekend:'This weekend', week:'Next 7 days', month:'Next 30 days', feb:'February half-term', all:'Everything', custom:'Chosen dates'};
 function summary() {
   const [from, to] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
   const here = tally(inView), total = tally(shown);
@@ -900,7 +901,10 @@ $('btnCats').addEventListener('click', () => {
 });
 try { document.body.classList.toggle('cats', !!localStorage.getItem('radar.cats')); } catch {}
 // Dates are one choice, so picking one folds them away again.
-function showDates(on) { if (!on) picker.close(); document.body.classList.toggle('whens', on); foldLabels(); }
+function showDates(on) {
+  if (!on && picker.isOpen) picker.close();  // closing a shut calendar would turn the choice into a custom range
+  document.body.classList.toggle('whens', on); foldLabels();
+}
 $('btnDates').addEventListener('click', () => showDates(!document.body.classList.contains('whens')));
 $('when').addEventListener('click', ev => { if (ev.target.dataset.w) showDates(false); });
 picker.config.onChange.push(dates => { if (dates.length === 2) setTimeout(() => showDates(false)); });
