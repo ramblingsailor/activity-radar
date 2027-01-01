@@ -117,7 +117,19 @@ body.picking #map{cursor:crosshair}
 #helpbox h3{font-size:14px;margin:14px 0 4px}
 #helpbox ul{margin:0;padding-left:18px}
 #helpbox li{margin:4px 0}
+#searchbar{display:flex;gap:6px;padding:0 16px 8px}
+#q{flex:1;min-width:0}
+#qclose{display:none}
+body.typed #qclose{display:block}
+body.typed #when{opacity:.45}
+.also{width:100%;margin:0 0 8px}
 @media (max-width:800px){
+  #searchbar{display:none;position:fixed;top:10px;left:10px;right:10px;z-index:1002;padding:5px;background:var(--card);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  body.searching #searchbar{display:flex}
+  body.searching #topbar{visibility:hidden}
+  body.filters #searchbar{display:none}
+  #q{border:0;font-size:16px}
+  #qclose{display:block;width:44px;padding:0}
   #title{display:none}
   button{min-height:40px}
   #topbar .help{width:40px}
@@ -169,6 +181,7 @@ body.picking #map{cursor:crosshair}
       <span id="mode" role="group" aria-label="What to show"><button data-m="events">Events</button><button data-m="places">Places</button></span>
       <small id="built"></small>
     </div>
+    <div id="searchbar" role="search"><input type="search" id="q" placeholder="Search events, venues, towns" aria-label="Search" autocomplete="off" enterkeyhint="search"><button id="qclose" aria-label="Clear and close search">&#10005;</button></div>
     <div id="controls">
       <div id="sheethead"><b>Filters</b><span class="row"><button data-reset>Reset</button><button id="closeFilters" aria-label="Close filters">&#10005;</button></span></div>
       <div class="row" id="when">
@@ -208,8 +221,7 @@ body.picking #map{cursor:crosshair}
   </div>
         <div class="row" id="durs" aria-label="How long it lasts"><span class="key">Shape shows length:</span></div>
         <div class="row"><label>Within <select id="miles" title="Miles from home"><option value="">any distance</option><option>5</option><option>10</option><option>20</option><option>30</option><option>40</option></select> miles of home</label><label><input type="checkbox" id="free"> Free only</label></div>
-        <input type="search" id="q" placeholder="Search name or place" aria-label="Search">
-        <div class="row"><button id="reset">Reset all</button></div>
+                <div class="row"><button id="reset">Reset all</button></div>
       </div>
       <button id="apply">Show results</button>
     </div>
@@ -217,7 +229,7 @@ body.picking #map{cursor:crosshair}
   </aside>
   <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize the list: drag, or use the arrow keys. Double-click to reset" tabindex="0"></div>
   <div id="map"></div>
-  <div id="topbar"><button id="whenbtn"></button><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button><button id="btnFilters" aria-expanded="false">Filters</button></div>
+  <div id="topbar"><button id="whenbtn"></button><button class="help" id="btnSearch" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg></button><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button><button id="btnFilters" aria-expanded="false">Filters</button></div>
   <div id="chiprow"></div>
 </main>
 <dialog id="helpbox" aria-labelledby="helptitle">
@@ -227,6 +239,7 @@ body.picking #map{cursor:crosshair}
   <ul>
     <li><b>Events</b> are special or limited-run things. <b>Places</b> are days out you can visit any time.</li>
     <li>Choose dates with the quick buttons or your own range. On a phone, tap the date bar or <b>Filters</b>.</li>
+    <li>Search by name, venue, town or category. It looks across all upcoming dates; category and other filters still apply.</li>
     <li>Tap a category to hide it. Double-tap to show only that one. <b>All</b> switches them all on or off.</li>
     <li>Filter by age, distance, free entry and more under <b>Filters</b> or <b>More filters</b>.</li>
   </ul>
@@ -264,7 +277,7 @@ const GROUPS = {
   'Theatre & shows':['Theatre','Show','Ice show','Music'], 'Farms & animals':['Farm park','Animals'],
   'Trails & lights':['Trail','Light trail'], 'Museums & history':['History','Museum','Exhibition','Science centre'],
   'Workshops & crafts':['Workshop','Craft','Family activity'], 'Outdoors & nature':['Nature','Outdoor play','Adventure'],
-  'Trains':['Steam train'], 'Seasonal, festivals & markets':['Seasonal','Festival','Country show','Market','Sale'],
+  'Trains':['Steam train'], 'Seasonal, festivals & markets':['Seasonal','Festival','Country show','Market','Sale','Community','Convention'],
   'Sport':['Sport'], 'Holiday camps':['Holiday camp']
 };
 const COLOURS = {'Theatre & shows':'#8e44ad','Farms & animals':'#2e7d32','Trails & lights':'#c77700','Museums & history':'#795548',
@@ -372,23 +385,27 @@ function milesTo(e) {
   return 7917.5 * Math.asin(Math.sqrt(h));
 }
 
+const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase();
+const words = () => plain(S.q).split(/\s+/).filter(Boolean);
+const matches = (e, q) => { if (!q.length) return true; const t = plain(`${e.title} ${e.venue} ${e.town} ${e.group} ${e.notes || ''}`); return q.every(w => t.includes(w)); };
 function filtered(from, to) {
-  const q = S.q.trim().toLowerCase(), hidden = S.hide.split('|'), durs = S.dur ? S.dur.split('|') : [];
-  return EV.filter(e => (S.fav ? isFav(e) : e.end >= from && (!to || e.start <= to))
+  const q = words(), hidden = S.hide.split('|'), durs = S.dur ? S.dur.split('|') : [];
+  // a search looks at every upcoming date, not just the chosen ones
+  return EV.filter(e => (S.fav ? isFav(e) : q.length || (e.end >= from && (!to || e.start <= to)))
     && (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
     && (!S.free || e.free) && (!durs.length || durs.includes(e.dur))
     && !hidden.includes(e.group)
     && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
-    && (!q || `${e.title} ${e.venue} ${e.town}`.toLowerCase().includes(q)));
+    && matches(e, q));
 }
 
 function filteredPlaces() {
-  const q = S.q.trim().toLowerCase(), hidden = S.phide.split('|');
+  const q = words(), hidden = S.phide.split('|');
   return PL.filter(e => (!S.fav || isFav(e)) && (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
     && (!S.free || e.free) && !hidden.includes(e.group)
     && (!S.s || e.setting === S.s || e.setting === 'Indoor & outdoor')
     && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
-    && (!q || `${e.title} ${e.town} ${e.group} ${e.notes}`.toLowerCase().includes(q)));
+    && matches(e, q));
 }
 
 function placeCard(e) {
@@ -473,6 +490,7 @@ function render() {
   $('btnFav').innerHTML = `&#9733; Favourites${starred ? ` (${starred})` : ''}`;
   for (const k of ['miles','q']) if ($(k).value !== S[k]) $(k).value = S[k];
   $('free').checked = !!S.free;
+  document.body.classList.toggle('typed', !!S.q);
   for (const b of $('when').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === S.w);
   for (const b of $('types').children) b.setAttribute('aria-pressed', b.dataset.g ? !hide.split('|').includes(b.dataset.g) : !hide);
   for (const b of $('durs').querySelectorAll('button')) b.setAttribute('aria-pressed', S.dur.split('|').includes(b.dataset.d));
@@ -488,6 +506,9 @@ function render() {
 
 function list() {
   listBody(); summary();
+  const q = words(), other = isPlaces() ? 'events' : 'places';
+  const n = q.length ? (isPlaces() ? EV : PL).filter(e => matches(e, q)).length : 0;
+  if (n) $('count').insertAdjacentHTML('afterend', `<button class="also" data-other="${other}">${n} ${other === 'events' ? 'upcoming event' : 'place'}${n === 1 ? '' : 's'} match${n === 1 ? 'es' : ''} too: show ${other}</button>`);
 }
 function listBody() {
   const [from] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
@@ -502,7 +523,7 @@ function listBody() {
     $('list').innerHTML = html;
     return;
   }
-  let html = `<div id="count"><span class="n">${area ? `${inView.length} of ${shown.length} events, in the map area` : `${shown.length} ${S.fav ? 'favourite ' : ''}event${shown.length === 1 ? '' : 's'}${S.fav ? ', any date' : ''}`}</span>${aged() ? ' (some ages are our estimates)' : ''}
+  let html = `<div id="count"><span class="n">${area ? `${inView.length} of ${shown.length} events, in the map area` : `${shown.length} ${S.fav ? 'favourite ' : ''}event${shown.length === 1 ? '' : 's'}${S.fav || words().length ? ', any date' : ''}`}</span>${aged() ? ' (some ages are our estimates)' : ''}
     <span id="view"><button data-v="venue" aria-pressed="${S.group === 'venue'}">By venue</button><button data-v="date" aria-pressed="${S.group === 'date'}">By date</button>${area ? '<button data-all>Show all</button>' : ''}</span>
     <div class="key">Nearest first, from ${home ? esc(home.label) : 'central Gloucester (set your home above)'}</div></div>`;
   if (S.group === 'venue') html += byVenue(from);
@@ -597,7 +618,10 @@ $('miles').addEventListener('change', () => set({miles:$('miles').value}));
 $('amin').addEventListener('input', () => set({amin:String(Math.min(+$('amin').value, +S.amax))}));
 $('amax').addEventListener('input', () => set({amax:String(Math.max(+$('amax').value, +S.amin))}));
 for (const k of ['free']) $(k).addEventListener('change', () => set({[k]:$(k).checked ? '1' : ''}));
-$('q').addEventListener('input', () => set({q:$('q').value}));
+function search(q) { area = null; map.closePopup(); set({q}); $('list').scrollTop = 0; }
+$('q').addEventListener('input', () => { search($('q').value); if (narrow.matches) snap('full'); });
+$('q').addEventListener('keydown', ev => { if (ev.key === 'Enter') $('q').blur(); });
+$('q').addEventListener('search', () => search($('q').value));
 function toggle(key, value) {
   if (!value) return set({[key]:''});
   const t = new Set(S[key] ? S[key].split('|') : []); t.has(value) ? t.delete(value) : t.add(value);
@@ -617,13 +641,15 @@ $('types').addEventListener('click', ev => {
 });
 $('settings').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) set({s:b.dataset.s}); });
 // Switching view keeps home, ages and the free and distance filters, and refits the map.
-$('mode').addEventListener('click', ev => { const m = ev.target.dataset.m; if (!m || m === S.m) return; area = null; map.closePopup(); set({m, q:''}); $('list').scrollTop = 0; });
+$('mode').addEventListener('click', ev => { const m = ev.target.dataset.m; if (!m || m === S.m) return; area = null; map.closePopup(); set({m}); $('list').scrollTop = 0; });
 $('durs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) toggle('dur', b.dataset.d); });
 $('reset').addEventListener('click', () => { S = {...DEFAULTS, m:S.m}; area = null; render(); });
 map.on('zoomend', () => { if (!fitting) draw(); });
 // dragend and zoomend are the viewer's own moves; a popup nudging the map fires neither.
 map.on('dragend zoomend', () => { if (fitting || !map.getSize().x) return; area = visibleBounds(); list(); $('list').scrollTop = 0; });
 $('list').addEventListener('click', ev => {
+  const other = ev.target.dataset.other;
+  if (other) { area = null; map.closePopup(); set({m:other}); $('list').scrollTop = 0; return; }
   const at = ev.target.dataset.ev;
   if (at != null) { ev.preventDefault(); area = null; map.closePopup(); set({m:'events', w:'all', from:'', to:'', q:at, hide:'', dur:'', fav:''}); $('list').scrollTop = 0; return; }
   const fb = ev.target.closest('[data-fav]');
@@ -753,7 +779,7 @@ function summary() {
   const [from, to] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
   const noun = isPlaces() ? 'place' : 'event', count = `${inView.length} ${noun}${inView.length === 1 ? '' : 's'}`;
   $('headline').textContent = count + (area ? ' in view' : '');
-  const dates = !to ? 'all upcoming' : from === to ? nice(from) : `${nice(from)} to ${nice(to)}`;
+  const dates = words().length ? 'all dates while searching' : !to ? 'all upcoming' : from === to ? nice(from) : `${nice(from)} to ${nice(to)}`;
   $('whenbtn').innerHTML = isPlaces() ? `Places<small>${esc(S.s || 'indoors and outdoors')}</small>`
     : `${S.fav ? 'Favourites' : WHEN[S.w] || 'Dates'}<small>${S.fav ? 'any date' : esc(dates)}</small>`;
   const n = [aged(), S.miles, S.free, S.q, isPlaces() ? S.s : S.dur, isPlaces() ? S.phide : S.hide, S.fav].filter(Boolean).length;
@@ -762,6 +788,11 @@ function summary() {
 }
 for (const b of document.querySelectorAll('[data-help]')) b.addEventListener('click', () => $('helpbox').showModal());
 $('helpbox').addEventListener('click', ev => { if (ev.target === $('helpbox')) $('helpbox').close(); });  // a tap outside closes it
+$('btnSearch').addEventListener('click', () => { document.body.classList.add('searching'); $('q').focus(); });
+$('qclose').addEventListener('click', () => {
+  document.body.classList.remove('searching'); search('');
+  if (narrow.matches) snap('peek');
+});
 $('whenbtn').addEventListener('click', () => showFilters(true));
 $('btnFilters').addEventListener('click', () => showFilters(true));
 $('closeFilters').addEventListener('click', () => showFilters(false));
@@ -772,6 +803,7 @@ addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.cla
 narrow.addEventListener('change', () => { showFilters(false); snap('peek'); map.invalidateSize(); });
 addEventListener('resize', () => snap(stop));
 chips(); placeChips(); snap('peek');
+if (S.q) { document.body.classList.add('searching'); }
 try { const w = +localStorage.getItem('radar.listw'); if (w) listWidth(w); } catch {}
 render();
 </script>
