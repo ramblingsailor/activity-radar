@@ -26,7 +26,7 @@ h1{font-size:19px;margin:0}
 
 main{height:100dvh;display:grid;grid-template-columns:var(--listw,420px) 8px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 #panel{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
-#map{height:100%;min-height:0;min-width:0;background:var(--line);isolation:isolate}
+#map{position:relative;height:100%;min-height:0;min-width:0;background:var(--line);isolation:isolate}
 #split{cursor:col-resize;background:var(--line);touch-action:none;position:relative}
 #split::after{content:'';position:absolute;left:3px;top:calc(50% - 18px);width:2px;height:36px;background:var(--muted)}
 #split:hover,#split:focus-visible,#split.drag{background:var(--accent)}
@@ -109,13 +109,17 @@ body.picking #map{cursor:crosshair}
   #controls{gap:8px}
   #head{padding:10px 16px 6px}
 }
-/* On a computer the category buttons fold away, to leave room for the list. */
+/* On a computer the search box, dates and category buttons fold away, to leave room for the list. */
 @media (min-width:801px){
-  body:not(.cats) #types{display:none}
+  body:not(.searching) #searchbar{display:none}
+  #qclose{display:block}
+  body:not(.cats) #types,body:not(.whens) #when{display:none}
   #toolbar{order:1}
-  #typeslot{order:2}
+  #when{order:2}
+  #typeslot{order:3}
 }
-@media (max-width:800px){ #btnCats{display:none} }
+@media (max-width:800px){ #btnCats,#btnDates{display:none} }
+body.places #btnDates{display:none}
 #title{display:inline-flex;align-items:center;gap:4px}
 .help{border:0;background:none;padding:0;width:34px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
 #helpbox{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow-y:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0 20px 14px;font-size:14px}
@@ -187,7 +191,7 @@ body.typed #when{opacity:.45}
   <aside id="panel">
     <button id="grab" aria-label="Make the list bigger or smaller"></button>
     <div id="head">
-      <span id="title"><h1>Activity Radar</h1><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button></span>
+      <span id="title"><h1>Activity Radar</h1><button class="help" id="btnFind" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg></button><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button></span>
       <span id="headline" aria-live="polite"></span>
       <small id="built"></small>
     </div>
@@ -206,6 +210,7 @@ body.typed #when{opacity:.45}
   </div>
       <div id="typeslot"><div id="chips" title="Click to hide or show. Double-click to show only that one."><div class="row" id="kinds" aria-label="Events, places or both"></div><div class="row" id="types" aria-label="Categories shown: tap one to hide it, double-click to show only that one"></div></div></div>
       <div class="row" id="toolbar">
+        <button id="btnDates" aria-expanded="false" aria-controls="when">Dates</button>
         <button id="btnCats" aria-expanded="false" aria-controls="types">Categories</button>
         <button id="btnMore" aria-expanded="false">More filters</button>
         <button id="btnFav" aria-pressed="false" title="Show only the things you have starred">&#9733; Favourites</button>
@@ -251,8 +256,8 @@ body.typed #when{opacity:.45}
     <li><b>Events</b> are special or limited-run things. <b>Places</b> are days out you can visit any time. A place's events are listed under it; tap the <b>Events</b> or <b>Places</b> button to hide that kind.</li>
     <li>Dates apply to events. Places are always shown, so check they are open.</li>
     <li><b>Indoors</b> and <b>Outdoors</b> also hide events whose setting we don't know.</li>
-    <li>Choose dates with the quick buttons or your own range. On a phone, tap the date bar or <b>Filters</b>.</li>
-    <li>Search by name, venue, town or category. It looks across all upcoming dates; category and other filters still apply.</li>
+    <li>Choose dates with the quick buttons or your own range. Tap the date bar or <b>Filters</b> on a phone, or the dates button on a computer.</li>
+    <li>Press the magnifying glass to search by name, venue, town or category. It looks across all upcoming dates; category and other filters still apply.</li>
     <li>Tap a category to hide it. Double-tap to show only that one. <b>All</b> switches them all on or off. On a computer, press <b>Categories</b> to see them.</li>
     <li>Filter by age, distance, free entry and more under <b>Filters</b> or <b>More filters</b>.</li>
   </ul>
@@ -321,11 +326,11 @@ const GLYPHS = {
   'Holiday camps':'<path d="M10 3 2 17h16ZM10 3v0M7 17l3-6 3 6"/>',                                                                   // tent
   Other:dot(10,10,4)
 };
-// Events are solid, their outline showing how long they run; places are white circles.
+// Events are solid, their outline showing how long they run; places are plain white circles.
 function badge(group, dur, size=20) {
   const colour = COLOURS[group] || COLOURS.Other, place = dur === 'place';
   const shape = SHAPES[place ? 'one' : dur], k = dur === 'long' ? .68 : .78;
-  return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><g fill="${place ? '#fff' : colour}" stroke="${place ? colour : '#fff'}" stroke-width="${place ? 1.9 : 1.2}">${shape}</g>
+  return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><g fill="${place ? '#fff' : colour}" stroke="${place ? 'none' : '#fff'}" stroke-width="1.2">${shape}</g>
     <g transform="translate(${10-10*k*.72} ${10-10*k*.72}) scale(${k*.72})" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:${place ? colour : '#fff'}">${GLYPHS[group] || GLYPHS.Other}</g></svg>`;
 }
 const mark = (e, size) => badge(e.group, e.place ? 'place' : e.dur, size);
@@ -562,7 +567,7 @@ function render() {
   document.body.classList.toggle('typed', !!S.q);
   for (const b of $('when').querySelectorAll('[data-w]')) { b.hidden = over(b.dataset.w); b.setAttribute('aria-pressed', b.dataset.w === S.w); }
   for (const b of $('types').children) b.setAttribute('aria-pressed', b.dataset.g ? !hide.split('|').includes(b.dataset.g) : !hide);
-  catsLabel();
+  foldLabels();
   for (const b of $('durs').querySelectorAll('button')) b.setAttribute('aria-pressed', S.dur.split('|').includes(b.dataset.d));
 
   const events = !showEvents() ? [] : filtered(from, to).sort((a,b) => (a.start < firstDay(from) ? firstDay(from) : a.start).localeCompare(b.start < firstDay(from) ? firstDay(from) : b.start)
@@ -660,10 +665,11 @@ function draw() {
   }
   for (const {items} of groups) {
     const all = items.flatMap(x => x[1]), list = things(all), many = list.length > 1, v = list[0];
+    const size = many ? 30 : v.place ? 23 : 28;  // a place on its own is a little smaller than an event
     const title = many ? `${tally(list).filter(t => !t.startsWith('0 ')).join(' and ')} here: click to list`
       : v.place ? `${v.venue}: ${v.category}` : `${v.venue}: ${v.group}, ${DURS[v.dur].toLowerCase()}`;
-    const m = L.marker([v.lat, v.lon], {title, icon: L.divIcon({className: all.some(isFav) ? 'pin fav' : 'pin', html: many ? ring(list) : mark(v, 28),
-      iconSize: many ? [30,30] : [28,28], popupAnchor:[0, many ? -15 : -14]})}).addTo(layer);
+    const m = L.marker([v.lat, v.lon], {title, icon: L.divIcon({className: all.some(isFav) ? 'pin fav' : 'pin', html: many ? ring(list) : mark(v, size),
+      iconSize: [size,size], popupAnchor:[0, -size/2]})}).addTo(layer);
     m.bindPopup(venueHtml(all), popupOpts());
     for (const [key] of items) markers[key] = m;
   }
@@ -875,18 +881,35 @@ $('btnFilters').addEventListener('click', () => showFilters(true));
 $('closeFilters').addEventListener('click', () => showFilters(false));
 $('apply').addEventListener('click', () => showFilters(false));
 document.querySelector('[data-reset]').addEventListener('click', () => $('reset').click());
-// The button says how many categories are switched off, so a folded list can't hide that.
-function catsLabel() {
+// The buttons say what is chosen, so folding the choices away can't hide it.
+function foldLabels() {
+  const [from, to] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
+  const dates = S.fav || words().length ? 'Any date' : S.w !== 'custom' ? WHEN[S.w] || 'Dates'
+    : !to ? 'Chosen dates' : from === to ? nice(from) : `${nice(from)} to ${nice(to)}`;
+  const picking = document.body.classList.contains('whens');
+  $('btnDates').textContent = `${dates} ${picking ? '\u25B4' : '\u25BE'}`;
+  $('btnDates').setAttribute('aria-expanded', picking);
   const open = document.body.classList.contains('cats');
   const off = [...$('types').children].filter(b => b.dataset.g && S.hide.split('|').includes(b.dataset.g)).length;
   $('btnCats').textContent = `Categories${off ? ` · ${off} off` : ''} ${open ? '\u25B4' : '\u25BE'}`;
   $('btnCats').setAttribute('aria-expanded', open);
 }
 $('btnCats').addEventListener('click', () => {
-  const open = document.body.classList.toggle('cats'); catsLabel();
+  const open = document.body.classList.toggle('cats'); foldLabels();
   try { localStorage.setItem('radar.cats', open ? '1' : ''); } catch {}
 });
 try { document.body.classList.toggle('cats', !!localStorage.getItem('radar.cats')); } catch {}
+// Dates are one choice, so picking one folds them away again.
+function showDates(on) { if (!on) picker.close(); document.body.classList.toggle('whens', on); foldLabels(); }
+$('btnDates').addEventListener('click', () => showDates(!document.body.classList.contains('whens')));
+$('when').addEventListener('click', ev => { if (ev.target.dataset.w) showDates(false); });
+picker.config.onChange.push(dates => { if (dates.length === 2) setTimeout(() => showDates(false)); });
+// On a computer the search box shows while it is being used or has something in it.
+$('btnFind').addEventListener('click', () => { document.body.classList.add('searching'); $('q').focus(); });
+$('searchbar').addEventListener('focusout', ev => {
+  if (!narrow.matches && !$('q').value && !$('searchbar').contains(ev.relatedTarget)) document.body.classList.remove('searching');
+});
+$('q').addEventListener('keydown', ev => { if (ev.key === 'Escape' && !narrow.matches) { document.body.classList.remove('searching'); search(''); $('btnFind').focus(); } });
 $('btnMore').addEventListener('click', () => $('btnMore').setAttribute('aria-expanded', document.body.classList.toggle('more')));
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.classList.contains('filters')) showFilters(false); });
 narrow.addEventListener('change', () => { showFilters(false); snap('peek'); map.invalidateSize(); });
