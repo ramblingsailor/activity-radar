@@ -34,9 +34,6 @@ main{height:100dvh;display:grid;grid-template-columns:var(--listw,420px) 8px min
 #head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;padding:14px 16px 8px}
 #built{color:var(--muted);font-size:12px;width:100%;order:3}
 #headline,#grab,#topbar,#chiprow,#sheethead,#apply{display:none}
-#mode{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;gap:2px}
-#mode button{border:0;background:none;min-height:32px;padding:3px 14px}
-#mode button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 
 #controls{flex:0 0 auto;max-height:58%;overflow-y:auto;padding:0 16px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 #toolbar{order:3}
@@ -47,12 +44,13 @@ body:not(.more) #more{display:none}
 #q{width:100%}
 #postcode{width:150px;text-transform:uppercase}
 #postcode::placeholder{text-transform:none}
-body.places #when,body.places #durs,body:not(.places) #settings{display:none}
+body.places #when,body.places #durs{display:none}
 body.favs #when{opacity:.45}
 #btnFav[aria-pressed=true]{background:#f2b01e;border-color:#f2b01e;color:#1d2a2c}
-#types button,#durs button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-#types button[data-g]:not([data-g=""])[aria-pressed=false]{opacity:.5;text-decoration:line-through;border-style:dashed}
-#types button[aria-pressed=true]{background:var(--card);border-color:var(--c,var(--accent));color:var(--ink)}
+#chips button,#durs button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#chips{display:flex;flex-direction:column;gap:6px}
+#kinds button[aria-pressed=false],#types button[data-g]:not([data-g=""])[aria-pressed=false]{opacity:.5;text-decoration:line-through;border-style:dashed}
+#chips button[aria-pressed=true]{background:var(--card);border-color:var(--c,var(--accent));color:var(--ink)}
 #types button[data-g=""][aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 
 #ages{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -87,6 +85,8 @@ a{color:var(--accent)}
 .venue>header{padding:10px 4px 6px}
 .venue>header h2{position:static;background:none;text-transform:none;letter-spacing:0;color:var(--ink);font-size:16px;margin:0;padding:0}
 .venue article{border-width:1px 0 0 5px;border-radius:6px;margin:0;padding:8px 10px;border-left-color:var(--c)}
+.venue article.head{border:0;padding:10px 4px 8px}
+.venue article.head h3{font-size:16px}
 .empty{padding:30px 6px;text-align:center;color:var(--muted)}
 
 .pin{background:none;border:0}
@@ -96,8 +96,8 @@ a{color:var(--accent)}
 body.picking #map{cursor:crosshair}
 .leaflet-popup-content{max-height:210px;overflow-y:auto;color:#1d2a2c}
 .leaflet-popup-content a{color:#1f6f6b}
-.leaflet-popup-content .row{display:grid;grid-template-columns:12px 1fr;column-gap:6px;align-items:start;margin:5px 0;line-height:1.3}
-.leaflet-popup-content .row>:first-child{justify-self:center;margin:3px 0 0}
+.leaflet-popup-content .row{display:grid;grid-template-columns:16px 1fr;column-gap:6px;align-items:start;margin:5px 0;line-height:1.3}
+.leaflet-popup-content .row>:first-child{justify-self:center;margin:1px 0 0}
 .leaflet-popup-content .row small{display:block;color:#5d6b6d}
 .leaflet-popup-content .place small{display:inline;margin-left:6px;white-space:nowrap}
 .leaflet-popup-content b{display:block;margin-top:8px}
@@ -148,16 +148,19 @@ body.typed #when{opacity:.45}
   #head h1,#built{display:none}
   #count .n{display:none}
   #view{margin:0 8px 0 0}
-  #headline{display:block;font-weight:700;font-size:16px}
+  #headline{display:block;font-weight:700;font-size:16px;line-height:1.2}
+  #headline small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 
   #topbar{display:flex;gap:8px;position:fixed;z-index:1001;top:10px;left:10px;right:10px;background:var(--card);border-radius:999px;padding:5px;box-shadow:0 2px 10px rgba(0,0,0,.25);align-items:center}
   #whenbtn{flex:1;border:0;background:none;text-align:left;padding:0 12px;line-height:1.25;min-height:44px;font-size:15px}
   #whenbtn small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
   #btnFilters{min-height:44px}
   #chiprow{display:block;position:fixed;z-index:1001;top:68px;left:0;right:0}
-  #chiprow #types{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 10px 6px}
+  #chiprow #chips{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:2px 10px 6px}
+  #chiprow #chips .row{flex-wrap:nowrap;flex:none}
+  #chiprow #kinds{border-right:2px solid var(--muted);padding-right:6px}
   body[data-stop=full] #chiprow{display:none}
-  #chiprow #types button{flex:none;box-shadow:0 1px 5px rgba(0,0,0,.22)}
+  #chiprow #chips button{flex:none;box-shadow:0 1px 5px rgba(0,0,0,.22)}
 
   #controls{display:none}
   body.filters #panel{z-index:3000;height:100dvh;border-radius:0;transition:none}
@@ -179,10 +182,9 @@ body.typed #when{opacity:.45}
     <div id="head">
       <span id="title"><h1>Activity Radar</h1><button class="help" data-help aria-label="How this works" title="How this works" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4.5M10 6.3v.1"/></svg></button></span>
       <span id="headline" aria-live="polite"></span>
-      <span id="mode" role="group" aria-label="What to show"><button data-m="events">Events</button><button data-m="places">Places</button></span>
       <small id="built"></small>
     </div>
-    <div id="searchbar" role="search"><input type="search" id="q" placeholder="Search events, venues, towns" aria-label="Search" autocomplete="off" enterkeyhint="search"><button id="qclose" aria-label="Clear and close search">&#10005;</button></div>
+    <div id="searchbar" role="search"><input type="search" id="q" placeholder="Search events, places, towns" aria-label="Search" autocomplete="off" enterkeyhint="search"><button id="qclose" aria-label="Clear and close search">&#10005;</button></div>
     <div id="controls">
       <div id="sheethead"><b>Filters</b><span class="row"><button data-reset>Reset</button><button id="closeFilters" aria-label="Close filters">&#10005;</button></span></div>
       <div class="row" id="when">
@@ -195,7 +197,7 @@ body.typed #when{opacity:.45}
     <button data-w="all">Everything</button>
     <span class="dates"><input type="text" id="range" placeholder="All upcoming dates: pick a range" aria-label="Date range"></span>
   </div>
-      <div id="typeslot"><div class="row" id="types" aria-label="Categories shown: tap one to hide it, double-click to show only that one" title="Click to hide or show. Double-click to show only that one."></div></div>
+      <div id="typeslot"><div id="chips" title="Click to hide or show. Double-click to show only that one."><div class="row" id="kinds" aria-label="Events, places or both"></div><div class="row" id="types" aria-label="Categories shown: tap one to hide it, double-click to show only that one"></div></div></div>
       <div class="row" id="toolbar">
         <button id="btnMore" aria-expanded="false">More filters</button>
         <button id="btnFav" aria-pressed="false" title="Show only the things you have starred">&#9733; Favourites</button>
@@ -238,7 +240,9 @@ body.typed #when{opacity:.45}
   <p>Family events and places to go within about 60 km of Gloucester, gathered from public websites and OpenStreetMap.</p>
   <h3>Find things</h3>
   <ul>
-    <li><b>Events</b> are special or limited-run things. <b>Places</b> are days out you can visit any time.</li>
+    <li><b>Events</b> are special or limited-run things. <b>Places</b> are days out you can visit any time. A place's events are listed under it; tap the <b>Events</b> or <b>Places</b> button to hide that kind.</li>
+    <li>Dates apply to events. Places are always shown, so check they are open.</li>
+    <li><b>Indoors</b> and <b>Outdoors</b> also hide events whose setting we don't know.</li>
     <li>Choose dates with the quick buttons or your own range. On a phone, tap the date bar or <b>Filters</b>.</li>
     <li>Search by name, venue, town or category. It looks across all upcoming dates; category and other filters still apply.</li>
     <li>Tap a category to hide it. Double-tap to show only that one. <b>All</b> switches them all on or off.</li>
@@ -246,7 +250,7 @@ body.typed #when{opacity:.45}
   </ul>
   <h3>Map and list</h3>
   <ul>
-    <li>Colour shows the category. A circle is one day, a square several days, a diamond over a month.</li>
+    <li>The picture and colour show the category; the buttons are the key. A white marker is a place. For events, a coloured circle is one day, a square several days, a diamond over a month.</li>
     <li>A numbered marker is several things close together: tap it to list them.</li>
     <li>Move or zoom the map and the list follows. <b>Show all</b> brings everything back.</li>
     <li>On a phone, drag the bar above the list, or tap it, to make the list bigger. Tap a card to find it on the map.</li>
@@ -271,9 +275,7 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 const plus = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
 const nice = s => day(s).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
 const TODAY = iso(new Date());
-const PLACE_COLOURS = {'Play & activities':'#d81b60','Play parks & gardens':'#00838f','Woods, walks & country parks':'#827717','Farms & wildlife':'#2e7d32','Museums & history':'#795548',
-  'Castles, houses & gardens':'#8e44ad','Trains':'#d32f2f','Swimming':'#1565c0'};
-
+// Data types behind each on-screen category.
 const GROUPS = {
   'Theatre & shows':['Theatre','Show','Ice show','Music'], 'Farms & animals':['Farm park','Animals'],
   'Trails & lights':['Trail','Light trail'], 'Museums & history':['History','Museum','Exhibition','Science centre'],
@@ -281,12 +283,44 @@ const GROUPS = {
   'Trains':['Steam train'], 'Seasonal, festivals & markets':['Seasonal','Festival','Country show','Market','Sale','Community','Convention'],
   'Sport':['Sport'], 'Holiday camps':['Holiday camp']
 };
-const COLOURS = {'Theatre & shows':'#8e44ad','Farms & animals':'#2e7d32','Trails & lights':'#c77700','Museums & history':'#795548',
-  'Workshops & crafts':'#d81b60','Outdoors & nature':'#00838f','Trains':'#d32f2f','Seasonal, festivals & markets':'#1565c0','Sport':'#3949ab','Holiday camps':'#e64a19',Other:'#607d8b'};
+// Places use the same buttons as events; these place categories go under an event one.
+const PLACE_GROUPS = {'Farms & wildlife':'Farms & animals', 'Woods, walks & country parks':'Outdoors & nature'};
+// In the order the buttons appear.
+const COLOURS = {'Theatre & shows':'#8e44ad','Play & activities':'#ec5c9c','Play parks & gardens':'#6a9e1f','Outdoors & nature':'#00838f',
+  'Farms & animals':'#2e7d32','Museums & history':'#795548','Castles, houses & gardens':'#a8749f','Trails & lights':'#c77700',
+  'Workshops & crafts':'#b0124f','Trains':'#d32f2f','Swimming':'#0288d1','Seasonal, festivals & markets':'#1565c0','Sport':'#3949ab',
+  'Holiday camps':'#e64a19',Other:'#607d8b'};
 // Shape shows length, colour shows category.
 const DURS = {one:'One day', multi:'Several days', long:'Over a month'};
-const SHAPES = {one:'<circle cx="10" cy="10" r="7.5"/>', multi:'<rect x="3" y="3" width="14" height="14" rx="2"/>', long:'<path d="M10 1 19 10 10 19 1 10Z"/>'};
+const SHAPES = {one:'<circle cx="10" cy="10" r="9"/>', multi:'<rect x="1.5" y="1.5" width="17" height="17" rx="3"/>', long:'<path d="M10 .5 19.5 10 10 19.5 .5 10Z"/>'};
 const icon = (dur, colour, size=14) => `<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="color:${colour}" fill="currentColor" stroke="#fff" stroke-width="1.6" aria-hidden="true">${SHAPES[dur]}</svg>`;
+// One picture per category, drawn in a 20x20 box.
+const dot = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+const GLYPHS = {
+  'Theatre & shows':'<path d="M4 3.5h12v5.5a6 7.5 0 0 1-12 0Z"/><path d="M7 11.5q3 2.5 6 0"/>' + dot(7.5,7.5,1.2) + dot(12.5,7.5,1.2),   // mask
+  'Play & activities':'<path d="M3.5 6H8a2.3 2.3 0 1 1 4 0h3.500v4a2.300 2.300 0 1 1 0 4v3h-12Z"/>',                          // puzzle piece
+  'Play parks & gardens':'<path d="M2.5 17.5 5 3.5h10l2.5 14M8 3.5v9M12 3.5v9M6.5 12.5h7"/>',                                          // swing
+  'Outdoors & nature':'<path d="M10 2 4.5 9h3L3.5 14h13l-4-5h3ZM10 14v4"/>',                                                         // tree
+  'Farms & animals':dot(4.5,9,1.9) + dot(8,4.5,1.9) + dot(12,4.5,1.9) + dot(15.500,9,1.9) + '<path fill="currentColor" d="M10 9.500c3 0 5 3.500 4.500 5.500-.6 2.500-3 1-4.500 1s-3.900 1.500-4.500-1c-.5-2 1.500-5.500 4.500-5.500Z"/>',  // paw
+  'Museums & history':'<path d="M2.500 7 10 2.500 17.500 7ZM5 9.500v5M10 9.500v5M15 9.500v5M2.500 17h15"/>',                            // columns
+  'Castles, houses & gardens':'<path d="M3 17.500v-14h2.800v3h2.800v-3h2.800v3h2.800v-3H17v14ZM8 17.500v-4a2 2 0 0 1 4 0v4"/>',        // castle
+  'Trails & lights':'<path d="m10 2 2.300 5 5.500.600-4.100 3.700 1.200 5.400-4.900-2.800-4.900 2.800 1.200-5.400L2.200 7.600 7.700 7Z"/>', // star
+  'Workshops & crafts':'<path d="M17 3 9 11M7.500 11.500c2 0 3 2 2 3.500-1.500 2.500-4.500 2.500-6.500 2 1.500-1 1-2 1.500-3.500s1.500-2 3-2Z"/>',  // brush
+  'Trains':'<rect x="4.500" y="2.500" width="11" height="12" rx="3"/><path d="M4.500 8.500h11M7 14.500 5 18M13 14.500l2 3.500"/>' + dot(7.500,11.500,1.1) + dot(12.500,11.500,1.1),
+  'Swimming':'<path d="M2 12q2-2 4 0t4 0 4 0 4 0M2 16.500q2-2 4 0t4 0 4 0 4 0"/><path d="m5.500 9 4-3.500 3 3.500"/>' + dot(14.500,5,2),
+  'Seasonal, festivals & markets':'<path d="M4 18V2.500M4 3.500h12l-3 4 3 4H4"/>',                                                    // flag
+  'Sport':'<circle cx="10" cy="10" r="7.5"/><path d="M2.500 10h15M10 2.500v15M4.700 4.700q4.500 5.300 0 10.600M15.300 4.700q-4.500 5.300 0 10.600"/>',     // basketball
+  'Holiday camps':'<path d="M10 3 2 17h16ZM10 3v0M7 17l3-6 3 6"/>',                                                                   // tent
+  Other:dot(10,10,4)
+};
+// Events are solid, their outline showing how long they run; places are white circles.
+function badge(group, dur, size=20) {
+  const colour = COLOURS[group] || COLOURS.Other, place = dur === 'place';
+  const shape = SHAPES[place ? 'one' : dur], k = dur === 'long' ? .68 : .78;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><g fill="${place ? '#fff' : colour}" stroke="${place ? colour : '#fff'}" stroke-width="${place ? 1.9 : 1.2}">${shape}</g>
+    <g transform="translate(${10-10*k*.72} ${10-10*k*.72}) scale(${k*.72})" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:${place ? colour : '#fff'}">${GLYPHS[group] || GLYPHS.Other}</g></svg>`;
+}
+const mark = (e, size) => badge(e.group, e.place ? 'place' : e.dur, size);
 const durOf = e => e.start === e.end ? 'one' : (day(e.end)-day(e.start))/864e5 > 31 ? 'long' : 'multi';
 const groupOf = t => Object.keys(GROUPS).find(g => GROUPS[g].includes(t)) || 'Other';
 // Home is kept in this browser only, never in the page address, so shared links don't carry it.
@@ -313,16 +347,21 @@ const base = t => t.split(/ \(|:|,/)[0].toLowerCase();
 const venuesByName = {};
 for (const e of EV) (venuesByName[base(e.title)] ||= new Set()).add(e.venue);
 for (const e of EV) e.label = venuesByName[base(e.title)].size > 1 ? `${e.title} – ${e.town}` : e.title;
-const PL = (window.PLACES || []).map((p,i) => ({...p, i, place:true, title:p.name, label:p.name, venue:p.name, group:p.category,
-  range: ageRange(p.ages), free: isFree(p.cost), dur:'one'}));
-const isPlaces = () => S.m === 'places';
+const PL = (window.PLACES || []).map((p,i) => ({...p, i:EV.length + i, place:true, title:p.name, label:p.name, venue:p.name,
+  group:PLACE_GROUPS[p.category] || p.category, range: ageRange(p.ages), free: isFree(p.cost), dur:'one'}));
+// Events held at a listed place are shown with it.
+const atKey = e => `${e.venue}|${e.town}`;
+const placeAt = new Map(PL.map(p => [atKey(p), p])), eventsAt = {};
+for (const e of EV) { e.setting = placeAt.get(atKey(e))?.setting; (eventsAt[atKey(e)] ||= []).push(e); }
+const showEvents = () => S.m !== 'places', showPlaces = () => S.m !== 'events';
+const everything = () => [...(showEvents() ? EV : []), ...(showPlaces() ? PL : [])];
 // Favourites, like home, are kept in this browser only and never put in the page address.
 let favs = new Set();
 try { favs = new Set(JSON.parse(localStorage.getItem('radar.favs')) || []); } catch {}
 const favKey = e => e.place ? `p|${e.title}|${e.town}` : `e|${e.title}|${e.venue}|${e.start}`;
 const isFav = e => favs.has(favKey(e));
 const star = e => `<button class="star" data-fav aria-pressed="${isFav(e)}" aria-label="Favourite" title="${isFav(e) ? 'Remove from favourites' : 'Add to favourites'}">${isFav(e) ? '&#9733;' : '&#9734;'}</button>`;
-const colour = e => (e.place ? PLACE_COLOURS : COLOURS)[e.group] || COLOURS.Other;
+const colour = e => COLOURS[e.group] || COLOURS.Other;
 
 const HALF_TERMS = {feb:['2027-02-13', '2027-02-21'], may:['2027-05-29', '2027-06-06']};
 function preset(w) {
@@ -336,7 +375,7 @@ function preset(w) {
 }
 const over = w => !!HALF_TERMS[w] && HALF_TERMS[w][1] < TODAY;
 
-const DEFAULTS = {w:'month', from:'', to:'', amin:'0', amax:'18', miles:'', free:'', q:'', hide:'', dur:'', group:'venue', m:'events', phide:'', s:'', fav:''};
+const DEFAULTS = {w:'month', from:'', to:'', amin:'0', amax:'18', miles:'', free:'', q:'', hide:'', dur:'', group:'venue', m:'all', s:'', fav:''};
 const fromHash = () => ({...DEFAULTS, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))});
 let S = fromHash();
 
@@ -344,16 +383,19 @@ $('built').textContent = 'Family days out around Gloucester · updated ' + nice(
 const chip = (box, key, value, html) => {
   const b = document.createElement('button'); b.innerHTML = html; b.dataset[key] = value; $(box).append(b); return b;
 };
-// Events and places have their own category buttons, rebuilt on switching.
+// Only the categories that the current view has anything in.
 let chipsFor = null;
 function chips() {
   if (chipsFor === S.m) return;
   chipsFor = S.m; $('types').textContent = '';
-  const set = isPlaces() ? PLACE_COLOURS : COLOURS, data = isPlaces() ? PL : EV;
+  const data = everything();
   chip('types', 'g', '', 'All');
-  for (const g of Object.keys(set).filter(g => data.some(e => e.group === g)))
-    chip('types', 'g', g, icon('one', set[g], 13) + esc(g)).style.setProperty('--c', set[g]);
+  for (const g of Object.keys(COLOURS).filter(g => data.some(e => e.group === g)))
+    chip('types', 'g', g, badge(g, 'one', 18) + esc(g)).style.setProperty('--c', COLOURS[g]);
 }
+const line = d => `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+chip('kinds', 'k', 'events', line('<rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/>') + 'Events');  // a calendar
+chip('kinds', 'k', 'places', line('<path d="M10 18s-5.5-5.4-5.5-9.7a5.5 5.5 0 0 1 11 0C15.5 12.6 10 18 10 18Z"/><circle cx="10" cy="8.3" r="1.9"/>') + 'Places');  // a map pin
 for (const [k,label] of Object.entries(DURS)) chip('durs', 'd', k, icon(k, 'var(--muted)') + label);
 
 let opened = '';  // the dates showing when the calendar opened: closing it unchanged does nothing
@@ -393,39 +435,41 @@ function milesTo(e) {
 
 const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase();
 const words = () => plain(S.q).split(/\s+/).filter(Boolean);
-const matches = (e, q) => { if (!q.length) return true; const t = plain(`${e.title} ${e.venue} ${e.town} ${e.group} ${e.notes || ''}`); return q.every(w => t.includes(w)); };
+const matches = (e, q) => { if (!q.length) return true; const t = plain(`${e.title} ${e.venue} ${e.town} ${e.group} ${e.category || ''} ${e.notes || ''}`); return q.every(w => t.includes(w)); };
 // A search or Favourites shows any date, so the chosen window must not move events' dates.
 const firstDay = from => S.fav || words().length ? TODAY : from;
+const settingOk = e => !S.s || e.setting === S.s || e.setting === 'Indoor & outdoor';
+// The filters that mean the same for events and places.
+function passes(e, q) {
+  return (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
+    && (!S.free || e.free) && !S.hide.split('|').includes(e.group) && settingOk(e)
+    && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
+    && matches(e, q);
+}
 function filtered(from, to) {
-  const q = words(), hidden = S.hide.split('|'), durs = S.dur ? S.dur.split('|') : [];
+  const q = words(), durs = S.dur ? S.dur.split('|') : [];
   // a search looks at every upcoming date, not just the chosen ones
   return EV.filter(e => (S.fav ? isFav(e) : q.length || (e.end >= from && (!to || e.start <= to)))
-    && (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
-    && (!S.free || e.free) && (!durs.length || durs.includes(e.dur))
-    && !hidden.includes(e.group)
-    && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
-    && matches(e, q));
+    && (!durs.length || durs.includes(e.dur)) && passes(e, q));
 }
-
+// Places are there any day, so the dates don't narrow them.
 function filteredPlaces() {
-  const q = words(), hidden = S.phide.split('|');
-  return PL.filter(e => (!S.fav || isFav(e)) && (!e.range || (e.range[1] >= +S.amin && e.range[0] <= +S.amax))
-    && (!S.free || e.free) && !hidden.includes(e.group)
-    && (!S.s || e.setting === S.s || e.setting === 'Indoor & outdoor')
-    && (!S.miles || (milesTo(e) ?? 999) <= +S.miles)
-    && matches(e, q));
+  const q = words();
+  return PL.filter(e => (!S.fav || isFav(e)) && passes(e, q));
 }
 
-function placeCard(e) {
+// `showing` is how many of the place's events are listed with it.
+function placeCard(e, showing = 0, head = false) {
+  const all = (eventsAt[atKey(e)] || []).length;
   const tags = [e.ages ? 'Ages ' + e.ages.replace(/^All ages$/i,'all') + (e.est ? ' (our estimate)' : '') : 'Age not stated',
-    e.cost === 'Paid' ? 'Paid entry' : e.cost === 'Check' ? 'Check cost' : e.cost, e.setting, e.group];
-  return `<article data-i="${e.i}" tabindex="0" style="--c:${colour(e)}"><h3>${icon('one', colour(e))}<span class="name">${esc(e.label)}</span>${star(e)}</h3>
+    e.cost === 'Paid' ? 'Paid entry' : e.cost === 'Check' ? 'Check cost' : e.cost, e.setting, e.category];
+  return `<article${head ? ' class="head"' : ''} data-i="${e.i}" tabindex="0" style="--c:${colour(e)}"><h3>${mark(e)}<span class="name">${esc(e.label)}</span>${star(e)}</h3>
     <div class="meta">${esc(e.town)}${away(milesTo(e))}</div>
     ${e.notes ? `<div class="meta">${esc(e.notes)}</div>` : ''}
     <div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
     <div class="links">${e.url ? `<a href="${safe(e.url)}" target="_blank" rel="noopener">Website</a>` : ''}
       ${directions(e)}
-      ${e.events ? `<a href="#" data-ev="${esc(e.venue)}">${e.events} upcoming event${e.events === 1 ? '' : 's'}</a>` : ''}</div></article>`;
+      ${all > showing ? `<a href="#" data-ev="${esc(e.venue)}">${showing ? 'All ' : ''}${plural(all, 'upcoming event')}</a>` : ''}</div></article>`;
 }
 
 function when(e) {
@@ -449,7 +493,7 @@ const safe = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
 function card(e, inVenue) {
   const mi = milesTo(e);
   const tags = [e.ages ? 'Ages ' + e.ages.replace(/^All ages$/i,'all') + (e.est ? ' (our estimate)' : '') : 'Age not stated', e.cost || 'Check cost', e.group];
-  return `<article data-i="${e.i}" tabindex="0" style="--c:${colour(e)}"><h3>${icon(e.dur, colour(e))}<span class="name">${esc(e.label)}</span>${star(e)}</h3>
+  return `<article data-i="${e.i}" tabindex="0" style="--c:${colour(e)}"><h3>${mark(e)}<span class="name">${esc(e.label)}</span>${star(e)}</h3>
     <div class="meta">${esc(when(e))}${e.dur === 'one' ? '' : ' · selected days may apply'}</div>
     ${inVenue ? '' : `<div class="meta">${esc(e.venue)}, ${esc(e.town)}${away(mi)}</div>`}
     ${e.notes ? `<div class="meta">${esc(e.notes)}</div>` : ''}
@@ -461,17 +505,21 @@ function card(e, inVenue) {
 const away = mi => mi == null ? '' : ` · ${mi < 1 ? 'under 1 mile' : Math.round(mi) + (Math.round(mi) === 1 ? ' mile' : ' miles')}`;
 const directions = e => e.lat == null ? '' : `<a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener">Directions</a>`;
 
-// Venues nearest home first; within a venue, by date with long runs last.
+// Nearest home first. A venue's events sit under it (by date, long runs last); a place with none is a card of its own.
 const far = e => milesTo(e) ?? 9999;
-function byVenue(from) {
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function byVenue() {
   const groups = new Map();
-  for (const e of inView) { const k = e.venue + '|' + e.town; groups.has(k) || groups.set(k, []); groups.get(k).push(e); }
+  for (const e of inView) { const k = atKey(e); groups.has(k) || groups.set(k, []); groups.get(k).push(e); }
   return [...groups.values()].sort((a,b) => far(a[0]) - far(b[0]) || a[0].venue.localeCompare(b[0].venue)).map(list => {
-    const v = list[0];
-    list.sort((a,b) => (a.dur === 'long') - (b.dur === 'long') || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
-    return `<section class="venue"><header><h2>${esc(v.venue)}</h2>
-      <div class="meta">${esc(v.town)}${away(milesTo(v))} · ${list.length} event${list.length === 1 ? '' : 's'}</div>
-      <div class="links">${directions(v)}</div></header>${list.map(e => card(e, true)).join('')}</section>`;
+    const place = list.find(e => e.place), events = list.filter(e => !e.place);
+    if (!events.length) return placeCard(place);
+    events.sort((a,b) => (a.dur === 'long') - (b.dur === 'long') || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+    const v = events[0];
+    const head = place ? placeCard(place, events.length, true) : `<header><h2>${esc(v.venue)}</h2>
+      <div class="meta">${esc(v.town)}${away(milesTo(v))} · ${plural(events.length, 'event')}</div>
+      <div class="links">${directions(v)}</div></header>`;
+    return `<section class="venue">${head}${events.map(e => card(e, true)).join('')}</section>`;
   }).join('');
 }
 
@@ -489,16 +537,16 @@ function render() {
   if (over(S.w)) S.w = DEFAULTS.w;
   if (S.q) document.body.classList.add('searching');  // so a filled-in search can always be seen and cleared
   chips();
-  document.body.classList.toggle('places', isPlaces());
-  for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === S.m);
+  document.body.classList.toggle('places', !showEvents());
+  for (const b of $('kinds').children) b.setAttribute('aria-pressed', S.m === 'all' || S.m === b.dataset.k);
   for (const b of $('settings').children) b.setAttribute('aria-pressed', b.dataset.s === S.s);
-  const hide = isPlaces() ? S.phide : S.hide;
+  const hide = S.hide;
   const [from, to] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
   if (to) picker.setDate([from, to], false); else picker.clear(false);
   ageSlider();
-  document.body.classList.toggle('favs', !!S.fav && !isPlaces());
+  document.body.classList.toggle('favs', !!S.fav && showEvents());
   $('btnFav').setAttribute('aria-pressed', !!S.fav);
-  const starred = (isPlaces() ? PL : EV).filter(isFav).length;
+  const starred = everything().filter(isFav).length;
   $('btnFav').innerHTML = `&#9733; Favourites${starred ? ` (${starred})` : ''}`;
   for (const k of ['miles','q']) if ($(k).value !== S[k]) $(k).value = S[k];
   $('free').checked = !!S.free;
@@ -507,50 +555,46 @@ function render() {
   for (const b of $('types').children) b.setAttribute('aria-pressed', b.dataset.g ? !hide.split('|').includes(b.dataset.g) : !hide);
   for (const b of $('durs').querySelectorAll('button')) b.setAttribute('aria-pressed', S.dur.split('|').includes(b.dataset.d));
 
-  shown = isPlaces() ? filteredPlaces().sort((a,b) => far(a) - far(b) || a.title.localeCompare(b.title))
-    : filtered(from, to).sort((a,b) => (a.start < firstDay(from) ? firstDay(from) : a.start).localeCompare(b.start < firstDay(from) ? firstDay(from) : b.start)
+  const events = !showEvents() ? [] : filtered(from, to).sort((a,b) => (a.start < firstDay(from) ? firstDay(from) : a.start).localeCompare(b.start < firstDay(from) ? firstDay(from) : b.start)
     || far(a) - far(b) || a.time.localeCompare(b.time) || a.title.localeCompare(b.title));
+  const places = !showPlaces() ? [] : filteredPlaces().sort((a,b) => far(a) - far(b) || a.title.localeCompare(b.title));
+  shown = [...events, ...places];
   pins(!area);
   list();
   const changed = Object.fromEntries(Object.entries(S).filter(([k,v]) => v !== DEFAULTS[k]));
   history.replaceState(null, '', '#' + new URLSearchParams(changed));
 }
 
-function list() {
-  listBody(); summary();
-  const q = words(), other = isPlaces() ? 'events' : 'places';
-  const n = q.length ? (isPlaces() ? EV : PL).filter(e => matches(e, q)).length : 0;
-  if (n) $('count').insertAdjacentHTML('afterend', `<button class="also" data-other="${other}">${n} ${other === 'events' ? 'upcoming event' : 'place'}${n === 1 ? '' : 's'} match${n === 1 ? 'es' : ''} too: show ${other}</button>`);
+function list() { listBody(); summary(); }
+// "3 events and 5 places", leaving out the kind the view isn't showing.
+function tally(items) {
+  const places = items.filter(e => e.place).length, events = items.length - places;
+  return [showEvents() && plural(events, 'event'), showPlaces() && plural(places, 'place')].filter(Boolean);
 }
 function listBody() {
   const [from] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
   inView = area ? shown.filter(e => e.lat != null && area.contains([e.lat, e.lon])) : shown;
-  const none = S.fav && !(isPlaces() ? PL : EV).some(isFav) ? 'No favourites yet. Turn off Favourites, then tap the &#9734; on anything you want to keep.' : '';
-  if (isPlaces()) {
-    let html = `<div id="count"><span class="n">${area ? `${inView.length} of ${shown.length} places, in the map area` : `${shown.length} ${S.fav ? 'favourite ' : ''}place${shown.length === 1 ? '' : 's'}`}</span> (ages are mostly our estimates)
-      ${area ? '<span id="view"><button data-all>Show all</button></span>' : ''}
-      <div class="key">Nearest first, from ${home ? esc(home.label) : 'central Gloucester (set your home above)'}. Check opening times before you go.</div></div>`;
-    html += inView.map(placeCard).join('');
-    if (!inView.length) html += `<div class="empty">${none || (shown.length ? 'Nothing in this part of the map. Zoom out or press Show all.' : 'Nothing matches. Pick a category, or press Reset under More filters.')}</div>`;
-    $('list').innerHTML = html;
-    return;
-  }
-  let html = `<div id="count"><span class="n">${area ? `${inView.length} of ${shown.length} events, in the map area` : `${shown.length} ${S.fav ? 'favourite ' : ''}event${shown.length === 1 ? '' : 's'}${S.fav || words().length ? ', any date' : ''}`}</span>${aged() ? ' (some ages are our estimates)' : ''}
-    <span id="view"><button data-v="venue" aria-pressed="${S.group === 'venue'}">By venue</button><button data-v="date" aria-pressed="${S.group === 'date'}">By date</button>${area ? '<button data-all>Show all</button>' : ''}</span>
-    <div class="key">Nearest first, from ${home ? esc(home.label) : 'central Gloucester (set your home above)'}</div></div>`;
-  if (S.group === 'venue') html += byVenue(from);
+  const none = S.fav && !everything().some(isFav) ? 'No favourites yet. Turn off Favourites, then tap the &#9734; on anything you want to keep.' : '';
+  const anyDate = showEvents() && (S.fav || words().length);
+  let html = `<div id="count"><span class="n">${area ? `${tally(inView).join(' and ')} in the map area` : tally(shown).join(' and ')}${S.fav ? ', favourites' : ''}${anyDate ? ', any date' : ''}</span>${aged() ? ' (some ages are our estimates)' : ''}
+    <span id="view">${showEvents() ? `<button data-v="venue" aria-pressed="${S.group === 'venue'}">By venue</button><button data-v="date" aria-pressed="${S.group === 'date'}">By date</button>` : ''}${area ? '<button data-all>Show all</button>' : ''}</span>
+    <div class="key">Nearest first, from ${home ? esc(home.label) : 'central Gloucester (set your home above)'}${showPlaces() ? '. Check a place\'s opening times before you go' : ''}</div></div>`;
+  if (S.group === 'venue' || !showEvents()) html += byVenue();
   else {
     let head = '';
-    for (const e of inView.filter(e => e.dur !== 'long')) {
+    const events = inView.filter(e => !e.place);
+    for (const e of events.filter(e => e.dur !== 'long')) {
       const first = e.start < firstDay(from) ? firstDay(from) : e.start;
       const h = first === TODAY ? 'Today' : nice(first);
       if (h !== head) { html += `<h2>${h}</h2>`; head = h; }
       html += card(e);
     }
-    const long = inView.filter(e => e.dur === 'long').sort((a,b) => far(a) - far(b) || a.end.localeCompare(b.end));
+    const long = events.filter(e => e.dur === 'long').sort((a,b) => far(a) - far(b) || a.end.localeCompare(b.end));
     if (long.length) html += '<h2>On for more than a month</h2>' + long.map(e => card(e)).join('');
+    const places = inView.filter(e => e.place);
+    if (places.length) html += '<h2>Places to visit any time</h2>' + places.map(p => placeCard(p, events.filter(e => atKey(e) === atKey(p)).length)).join('');
   }
-  if (shown.length && !inView.length) html += '<div class="empty">No venues in this part of the map. Zoom out or press Show all.</div>';
+  if (shown.length && !inView.length) html += '<div class="empty">Nothing in this part of the map. Zoom out or press Show all.</div>';
   if (!shown.length) html += `<div class="empty">${none || 'Nothing matches. Pick a category, try a longer date window or press Reset.'}</div>`;
   $('list').innerHTML = html;
 }
@@ -559,22 +603,27 @@ function ring(list) {
   let done = 0;
   const count = {};
   for (const e of list) count[e.group] = (count[e.group] || 0) + 1;
-  const set = list[0].place ? PLACE_COLOURS : COLOURS;
   const arcs = Object.entries(count).map(([g,n]) => {
-    const part = 100*n/list.length, arc = `<circle cx="18" cy="18" r="13" fill="none" stroke="${set[g]}" stroke-width="7" pathLength="100" stroke-dasharray="${part} ${100-part}" stroke-dashoffset="${-done}" transform="rotate(-90 18 18)"/>`;
+    const part = 100*n/list.length, arc = `<circle cx="18" cy="18" r="13" fill="none" stroke="${COLOURS[g] || COLOURS.Other}" stroke-width="7" pathLength="100" stroke-dasharray="${part} ${100-part}" stroke-dashoffset="${-done}" transform="rotate(-90 18 18)"/>`;
     done += part; return arc;
   }).join('');
   return `<svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#fff"/>${arcs}<text x="18" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2a2c">${list.length}</text></svg>`;
 }
 
-// A compact list, one row each, grouped by venue when a marker covers several.
+// A place whose events are also here is covered by them, so it isn't counted or listed twice.
+function things(list) {
+  const busy = new Set(list.filter(e => !e.place).map(atKey));
+  return list.filter(e => !e.place || !busy.has(atKey(e)));
+}
+// A compact list, one row each: events under their venue, then places.
 function venueHtml(list) {
-  if (list[0].place) return [...list].sort((a,b) => a.title.localeCompare(b.title)).map(x =>
-    `<div class="row place">${icon('one', colour(x), 10)}<div>${isFav(x) ? '&#9733; ' : ''}${x.url ? `<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<small>${away(milesTo(x)).replace(' · ', '')}</small></div></div>`).join('');
   const at = {};
-  for (const e of list) (at[e.venue] ||= []).push(e);
-  return Object.entries(at).map(([name, items]) => `<b>${esc(name)}</b>` + items.sort((a,b) => a.start.localeCompare(b.start)).map(x =>
-    `<div class="row">${icon(x.dur, COLOURS[x.group], 10)}<div>${isFav(x) ? '&#9733; ' : ''}<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a><small>${esc(when(x))}</small></div></div>`).join('')).join('');
+  for (const e of things(list)) if (!e.place) (at[e.venue] ||= []).push(e);
+  const events = Object.entries(at).map(([name, items]) => `<b>${esc(name)}</b>` + items.sort((a,b) => a.start.localeCompare(b.start)).map(x =>
+    `<div class="row">${mark(x, 16)}<div>${isFav(x) ? '&#9733; ' : ''}<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a><small>${esc(when(x))}</small></div></div>`).join('')).join('');
+  const places = things(list).filter(e => e.place).sort((a,b) => a.title.localeCompare(b.title));
+  return events + (events && places.length ? '<b>Places</b>' : '') + places.map(x =>
+    `<div class="row place">${mark(x, 16)}<div>${isFav(x) ? '&#9733; ' : ''}${x.url ? `<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<small>${away(milesTo(x)).replace(' · ', '')}</small></div></div>`).join('');
 }
 let venues = {};
 
@@ -600,13 +649,12 @@ function draw() {
     g ? g.items.push([key, list]) : groups.push({at, items:[[key, list]]});
   }
   for (const {items} of groups) {
-    const list = items.flatMap(x => x[1]), v = list[0], many = list.length > 1, near = items.length > 1;
-    const title = v.place ? (many ? `${list.length} places nearby: click to list` : `${v.venue}: ${v.group}`)
-      : near ? `${list.length} events at ${items.length} venues nearby: click to list`
-      : many ? `${v.venue}: ${list.length} events` : `${v.venue}: ${v.group}, ${DURS[v.dur].toLowerCase()}`;
-    const m = L.marker([v.lat, v.lon], {title, icon: L.divIcon({className: list.some(isFav) ? 'pin fav' : 'pin', html: many ? ring(list) : icon(v.dur, colour(v), 20),
-      iconSize: many ? [30,30] : [20,20], popupAnchor:[0, many ? -15 : -10]})}).addTo(layer);
-    m.bindPopup(venueHtml(list), popupOpts());
+    const all = items.flatMap(x => x[1]), list = things(all), many = list.length > 1, v = list[0];
+    const title = many ? `${tally(list).filter(t => !t.startsWith('0 ')).join(' and ')} here: click to list`
+      : v.place ? `${v.venue}: ${v.category}` : `${v.venue}: ${v.group}, ${DURS[v.dur].toLowerCase()}`;
+    const m = L.marker([v.lat, v.lon], {title, icon: L.divIcon({className: all.some(isFav) ? 'pin fav' : 'pin', html: many ? ring(list) : mark(v, 28),
+      iconSize: many ? [30,30] : [28,28], popupAnchor:[0, many ? -15 : -14]})}).addTo(layer);
+    m.bindPopup(venueHtml(all), popupOpts());
     for (const [key] of items) markers[key] = m;
   }
   if (home) L.marker([home.lat, home.lon], {title:'Home', zIndexOffset:1000,
@@ -644,7 +692,7 @@ function toggle(key, value) {
 let wasOn = null;
 $('types').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
-  const key = isPlaces() ? 'phide' : 'hide', g = b.dataset.g, hidden = S[key].split('|').filter(Boolean);
+  const key = 'hide', g = b.dataset.g, hidden = S[key].split('|').filter(Boolean);
   const all = [...$('types').children].map(x => x.dataset.g).filter(Boolean);
   if (!g) return set({[key]: hidden.length ? '' : all.join('|')});
   if (ev.detail === 2 && wasOn === g) return set({[key]: all.filter(x => x !== g).join('|')});
@@ -652,20 +700,25 @@ $('types').addEventListener('click', ev => {
   toggle(key, g);
 });
 $('settings').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) set({s:b.dataset.s}); });
-// Switching view keeps home, ages and the free and distance filters, and refits the map.
-$('mode').addEventListener('click', ev => { const m = ev.target.dataset.m; if (!m || m === S.m) return; area = null; map.closePopup(); set({m}); $('list').scrollTop = 0; });
+// Events and places switch like categories, except that one of the two always stays on.
+let kindWasOn = null;
+$('kinds').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const k = b.dataset.k, other = k === 'events' ? 'places' : 'events', on = S.m === 'all' || S.m === k;
+  const only = ev.detail === 2 && kindWasOn === k;  // a double-click on one that was on
+  if (ev.detail < 2) kindWasOn = on ? k : null;
+  area = null; map.closePopup(); set({m:only ? k : !on ? 'all' : other}); $('list').scrollTop = 0;
+});
 $('durs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) toggle('dur', b.dataset.d); });
-$('reset').addEventListener('click', () => { S = {...DEFAULTS, m:S.m}; area = null; document.body.classList.remove('searching'); render(); });
+$('reset').addEventListener('click', () => { S = {...DEFAULTS}; area = null; document.body.classList.remove('searching'); render(); });
 // A different link opened in a tab that already has the page.
 addEventListener('hashchange', () => { S = fromHash(); area = null; map.closePopup(); render(); $('list').scrollTop = 0; });
 map.on('zoomend', () => { if (!fitting) draw(); });
 // dragend and zoomend are the viewer's own moves; a popup nudging the map fires neither.
 map.on('dragend zoomend', () => { if (fitting || !map.getSize().x) return; area = visibleBounds(); list(); $('list').scrollTop = 0; });
 $('list').addEventListener('click', ev => {
-  const other = ev.target.dataset.other;
-  if (other) { area = null; map.closePopup(); set({m:other}); $('list').scrollTop = 0; return; }
   const at = ev.target.dataset.ev;
-  if (at != null) { ev.preventDefault(); area = null; map.closePopup(); set({...DEFAULTS, m:'events', w:'all', q:at, group:S.group}); $('list').scrollTop = 0; return; }  // no filters, so the promised events all show
+  if (at != null) { ev.preventDefault(); area = null; map.closePopup(); set({...DEFAULTS, w:'all', q:at, group:S.group}); $('list').scrollTop = 0; return; }  // no filters, so the promised events all show
   const fb = ev.target.closest('[data-fav]');
   if (fb) {
     const e = shown.find(x => x.i === +fb.closest('article').dataset.i), k = favKey(e), at = $('list').scrollTop;
@@ -755,7 +808,7 @@ map.on('popupopen', () => { if (narrow.matches) snap('peek'); });
 let drag = null, dragged = false;
 for (const el of [$('grab'), $('head')]) {
   el.addEventListener('pointerdown', ev => {
-    if (!narrow.matches || ev.target.closest('#mode')) return;
+    if (!narrow.matches) return;
     drag = {y:ev.clientY, h:$('panel').offsetHeight}; dragged = false; el.setPointerCapture(ev.pointerId);
   });
   el.addEventListener('pointermove', ev => {
@@ -786,19 +839,19 @@ function showFilters(on) {
 // The category buttons sit over the map on small screens, and inside the filters when those are open.
 function placeChips() {
   const home = narrow.matches && !document.body.classList.contains('filters') ? $('chiprow') : $('typeslot');
-  if ($('types').parentNode !== home) home.append($('types'));
+  if ($('chips').parentNode !== home) home.append($('chips'));
 }
 const WHEN = {today:'Today', weekend:'This weekend', week:'Next 7 days', month:'Next 30 days', feb:'February half-term', may:'May half-term', all:'Everything', custom:'Chosen dates'};
 function summary() {
   const [from, to] = S.w === 'custom' ? [S.from || TODAY, S.to] : preset(S.w);
-  const noun = isPlaces() ? 'place' : 'event', count = `${inView.length} ${noun}${inView.length === 1 ? '' : 's'}`;
-  $('headline').textContent = count + (area ? ' in view' : '');
+  const here = tally(inView), total = tally(shown);
+  $('headline').innerHTML = `${here[0]}${here[1] ? `<small>and ${here[1]}${area ? ' in view' : ''}</small>` : area ? '<small>in view</small>' : ''}`;
   const dates = words().length ? 'all dates while searching' : !to ? 'all upcoming' : from === to ? nice(from) : `${nice(from)} to ${nice(to)}`;
-  $('whenbtn').innerHTML = isPlaces() ? `Places<small>${esc(S.s || 'indoors and outdoors')}</small>`
+  $('whenbtn').innerHTML = !showEvents() ? `Places<small>${esc(S.s || 'indoors and outdoors')}</small>`
     : `${S.fav ? 'Favourites' : WHEN[S.w] || 'Dates'}<small>${S.fav ? 'any date' : esc(dates)}</small>`;
-  const n = [aged(), S.miles, S.free, S.q, isPlaces() ? S.s : S.dur, isPlaces() ? S.phide : S.hide, S.fav].filter(Boolean).length;
+  const n = [aged(), S.miles, S.free, S.q, S.s, showEvents() && S.dur, S.hide, S.fav, S.m !== DEFAULTS.m].filter(Boolean).length;
   $('btnFilters').textContent = n ? `Filters · ${n}` : 'Filters';
-  $('apply').textContent = `Show ${shown.length} ${noun}${shown.length === 1 ? '' : 's'}`;
+  $('apply').textContent = `Show ${total.join(' and ')}`;
 }
 for (const b of document.querySelectorAll('[data-help]')) b.addEventListener('click', () => $('helpbox').showModal());
 $('helpbox').addEventListener('click', ev => { if (ev.target === $('helpbox')) $('helpbox').close(); });  // a tap outside closes it
