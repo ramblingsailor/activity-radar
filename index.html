@@ -287,6 +287,10 @@ const picker = flatpickr('#range', {mode:'range', minDate:TODAY, altInput:true, 
   locale:{firstDayOfWeek:1, rangeSeparator:'  to  '},
   onClose(dates) { if (dates.length) set({w:'custom', from:iso(dates[0]), to:iso(dates[dates.length-1]), fav:''}); }});
 
+if (matchMedia('(max-width:800px)').matches) {  // small screens open on the map; before the map is
+  // created, because the background map takes its size then and is misaligned if hidden
+  document.body.classList.add('showmap'); $('btnMap').setAttribute('aria-pressed', true); $('btnMap').textContent = 'List';
+}
 const map = L.map('map').setView(home ? [home.lat, home.lon] : CENTRE, 10);
 // OpenStreetMap's own tile server refuses requests that don't say which page they're for, and some browser
 // privacy settings leave that out. On this PC serve.py fetches those images for us. Online there is no
@@ -635,9 +639,6 @@ $('split').addEventListener('keydown', ev => {
   if (step) { ev.preventDefault(); listWidth($('list').offsetWidth + step); keepWidth(); }
 });
 try { const w = +localStorage.getItem('radar.listw'); if (w) listWidth(w); } catch {}
-if (matchMedia('(max-width:800px)').matches) {  // small screens open on the map
-  document.body.classList.add('showmap'); $('btnMap').setAttribute('aria-pressed', true); $('btnMap').textContent = 'List';
-}
 render();
 </script>
 </body>
