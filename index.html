@@ -81,6 +81,7 @@ article h3 .star[aria-pressed=true]{background:none;color:#f2b01e}
 .tags{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}
 .tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px}
 .links{margin-top:6px;display:flex;flex-wrap:wrap;gap:16px;font-size:13px}
+.checked{margin-left:auto;align-self:center;color:var(--muted);font-size:11px;white-space:nowrap}
 a{color:var(--accent)}
 .venue{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:0 8px 2px}
 .venue>header{padding:10px 4px 6px}
@@ -255,7 +256,7 @@ body.typed #when{opacity:.45}
     <li>Tap &#9734; to keep a favourite, and <b>Favourites</b> to see only those.</li>
     <li><b>Set home</b> puts the nearest first. Favourites and home are saved only in this browser. A postcode you type is looked up using postcodes.io.</li>
   </ul>
-  <p><b>Check before you go.</b> Dates, times and prices can change, many ages are our estimates, and some events run on selected days only.</p>
+  <p><b>Check before you go.</b> Dates, times and prices can change, many ages are our estimates, and some events run on selected days only. <b>Checked</b> on an event is the date we last looked at its listing.</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
@@ -303,8 +304,9 @@ function ageRange(a) {
   return null;
 }
 
+const isFree = c => /^free(?! with)/i.test(c);  // "free with admission" still costs money
 const EV = window.EVENTS.filter(e => e.end >= TODAY).map((e,i) => ({...e, i, group: groupOf(e.type),
-  range: ageRange(e.ages), free: /^free/i.test(e.cost), dur: durOf(e)}));
+  range: ageRange(e.ages), free: isFree(e.cost), dur: durOf(e)}));
 
 // A name used at more than one venue (the pantomimes, say) gets its town added.
 const base = t => t.split(/ \(|:|,/)[0].toLowerCase();
@@ -312,7 +314,7 @@ const venuesByName = {};
 for (const e of EV) (venuesByName[base(e.title)] ||= new Set()).add(e.venue);
 for (const e of EV) e.label = venuesByName[base(e.title)].size > 1 ? `${e.title} – ${e.town}` : e.title;
 const PL = (window.PLACES || []).map((p,i) => ({...p, i, place:true, title:p.name, label:p.name, venue:p.name, group:p.category,
-  range: ageRange(p.ages), free: /^free/i.test(p.cost), dur:'one'}));
+  range: ageRange(p.ages), free: isFree(p.cost), dur:'one'}));
 const isPlaces = () => S.m === 'places';
 // Favourites, like home, are kept in this browser only and never put in the page address.
 let favs = new Set();
@@ -322,19 +324,21 @@ const isFav = e => favs.has(favKey(e));
 const star = e => `<button class="star" data-fav aria-pressed="${isFav(e)}" aria-label="Favourite" title="${isFav(e) ? 'Remove from favourites' : 'Add to favourites'}">${isFav(e) ? '&#9733;' : '&#9734;'}</button>`;
 const colour = e => (e.place ? PLACE_COLOURS : COLOURS)[e.group] || COLOURS.Other;
 
+const HALF_TERMS = {feb:['2027-02-13', '2027-02-21'], may:['2027-05-29', '2027-06-06']};
 function preset(w) {
   const t = day(TODAY), dow = t.getDay();
   if (w === 'today') return [TODAY, TODAY];
   if (w === 'weekend') { const sat = dow === 0 ? t : plus(t, 6-dow); return [iso(sat), iso(dow === 0 ? t : plus(sat,1))]; }
   if (w === 'week') return [TODAY, iso(plus(t,6))];
   if (w === 'month') return [TODAY, iso(plus(t,29))];
-  if (w === 'feb') return ['2027-02-13', '2027-02-21'];
-  if (w === 'may') return ['2027-05-29', '2027-06-06'];
+  if (HALF_TERMS[w]) { const [a,b] = HALF_TERMS[w]; return [a < TODAY ? TODAY : a, b]; }
   return [TODAY, ''];
 }
+const over = w => !!HALF_TERMS[w] && HALF_TERMS[w][1] < TODAY;
 
 const DEFAULTS = {w:'month', from:'', to:'', amin:'0', amax:'18', miles:'', free:'', q:'', hide:'', dur:'', group:'venue', m:'events', phide:'', s:'', fav:''};
-let S = {...DEFAULTS, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))};
+const fromHash = () => ({...DEFAULTS, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))});
+let S = fromHash();
 
 $('built').textContent = 'Family days out around Gloucester · updated ' + nice(window.BUILT);
 const chip = (box, key, value, html) => {
@@ -352,9 +356,11 @@ function chips() {
 }
 for (const [k,label] of Object.entries(DURS)) chip('durs', 'd', k, icon(k, 'var(--muted)') + label);
 
+let opened = '';  // the dates showing when the calendar opened: closing it unchanged does nothing
 const picker = flatpickr('#range', {mode:'range', minDate:TODAY, altInput:true, altFormat:'D j M Y', dateFormat:'Y-m-d',
   locale:{firstDayOfWeek:1, rangeSeparator:'  to  '},
-  onClose(dates) { if (dates.length) set({w:'custom', from:iso(dates[0]), to:iso(dates[dates.length-1]), fav:''}); }});
+  onOpen(dates) { opened = dates.map(iso).join(); },
+  onClose(dates) { if (dates.length && dates.map(iso).join() !== opened) set({w:'custom', from:iso(dates[0]), to:iso(dates[dates.length-1]), fav:''}); }});
 
 const narrow = matchMedia('(max-width:800px)');
 const PEEK = 150;
@@ -388,6 +394,8 @@ function milesTo(e) {
 const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase();
 const words = () => plain(S.q).split(/\s+/).filter(Boolean);
 const matches = (e, q) => { if (!q.length) return true; const t = plain(`${e.title} ${e.venue} ${e.town} ${e.group} ${e.notes || ''}`); return q.every(w => t.includes(w)); };
+// A search or Favourites shows any date, so the chosen window must not move events' dates.
+const firstDay = from => S.fav || words().length ? TODAY : from;
 function filtered(from, to) {
   const q = words(), hidden = S.hide.split('|'), durs = S.dur ? S.dur.split('|') : [];
   // a search looks at every upcoming date, not just the chosen ones
@@ -428,12 +436,14 @@ function calLink(e) {
   const d = s => s.replace(/-/g,'');
   let dates;
   if (e.time && e.start === e.end) {
-    const [h,m] = e.time.split(':'), end = e.until || `${String(+h+1).padStart(2,'0')}:${m}`;
-    dates = `${d(e.start)}T${h}${m}00/${d(e.start)}T${end.replace(':','')}00`;
+    const [h,m] = e.time.split(':'), end = e.until || `${String((+h+1)%24).padStart(2,'0')}:${m}`;
+    const last = end <= e.time ? iso(plus(day(e.start),1)) : e.start;  // runs past midnight
+    dates = `${d(e.start)}T${h}${m}00/${d(last)}T${end.replace(':','')}00`;
   } else dates = `${d(e.start)}/${d(iso(plus(day(e.end),1)))}`;
   return 'https://calendar.google.com/calendar/render?' + new URLSearchParams(
     {action:'TEMPLATE', text:e.title, dates, ctz:'Europe/London', location:`${e.venue}, ${e.town}`, details:e.url});
 }
+const checked = e => e.checked ? `<span class="checked">Checked ${day(e.checked).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</span>` : '';
 const safe = u => /^https?:\/\//i.test(u) ? esc(u) : '#';
 
 function card(e, inVenue) {
@@ -446,7 +456,7 @@ function card(e, inVenue) {
     <div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
     <div class="links"><a href="${safe(e.url)}" target="_blank" rel="noopener">Details</a>
       <a href="${esc(calLink(e))}" target="_blank" rel="noopener">Add to my calendar</a>
-      ${inVenue ? '' : directions(e)}</div></article>`;
+      ${inVenue ? '' : directions(e)}${checked(e)}</div></article>`;
 }
 const away = mi => mi == null ? '' : ` · ${mi < 1 ? 'under 1 mile' : Math.round(mi) + (Math.round(mi) === 1 ? ' mile' : ' miles')}`;
 const directions = e => e.lat == null ? '' : `<a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener">Directions</a>`;
@@ -476,6 +486,8 @@ function ageSlider() {
 }
 
 function render() {
+  if (over(S.w)) S.w = DEFAULTS.w;
+  if (S.q) document.body.classList.add('searching');  // so a filled-in search can always be seen and cleared
   chips();
   document.body.classList.toggle('places', isPlaces());
   for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === S.m);
@@ -491,12 +503,12 @@ function render() {
   for (const k of ['miles','q']) if ($(k).value !== S[k]) $(k).value = S[k];
   $('free').checked = !!S.free;
   document.body.classList.toggle('typed', !!S.q);
-  for (const b of $('when').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === S.w);
+  for (const b of $('when').querySelectorAll('[data-w]')) { b.hidden = over(b.dataset.w); b.setAttribute('aria-pressed', b.dataset.w === S.w); }
   for (const b of $('types').children) b.setAttribute('aria-pressed', b.dataset.g ? !hide.split('|').includes(b.dataset.g) : !hide);
   for (const b of $('durs').querySelectorAll('button')) b.setAttribute('aria-pressed', S.dur.split('|').includes(b.dataset.d));
 
   shown = isPlaces() ? filteredPlaces().sort((a,b) => far(a) - far(b) || a.title.localeCompare(b.title))
-    : filtered(from, to).sort((a,b) => (a.start < from ? from : a.start).localeCompare(b.start < from ? from : b.start)
+    : filtered(from, to).sort((a,b) => (a.start < firstDay(from) ? firstDay(from) : a.start).localeCompare(b.start < firstDay(from) ? firstDay(from) : b.start)
     || far(a) - far(b) || a.time.localeCompare(b.time) || a.title.localeCompare(b.title));
   pins(!area);
   list();
@@ -530,7 +542,7 @@ function listBody() {
   else {
     let head = '';
     for (const e of inView.filter(e => e.dur !== 'long')) {
-      const first = e.start < from ? from : e.start;
+      const first = e.start < firstDay(from) ? firstDay(from) : e.start;
       const h = first === TODAY ? 'Today' : nice(first);
       if (h !== head) { html += `<h2>${h}</h2>`; head = h; }
       html += card(e);
@@ -643,7 +655,9 @@ $('settings').addEventListener('click', ev => { const b = ev.target.closest('but
 // Switching view keeps home, ages and the free and distance filters, and refits the map.
 $('mode').addEventListener('click', ev => { const m = ev.target.dataset.m; if (!m || m === S.m) return; area = null; map.closePopup(); set({m}); $('list').scrollTop = 0; });
 $('durs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) toggle('dur', b.dataset.d); });
-$('reset').addEventListener('click', () => { S = {...DEFAULTS, m:S.m}; area = null; render(); });
+$('reset').addEventListener('click', () => { S = {...DEFAULTS, m:S.m}; area = null; document.body.classList.remove('searching'); render(); });
+// A different link opened in a tab that already has the page.
+addEventListener('hashchange', () => { S = fromHash(); area = null; map.closePopup(); render(); $('list').scrollTop = 0; });
 map.on('zoomend', () => { if (!fitting) draw(); });
 // dragend and zoomend are the viewer's own moves; a popup nudging the map fires neither.
 map.on('dragend zoomend', () => { if (fitting || !map.getSize().x) return; area = visibleBounds(); list(); $('list').scrollTop = 0; });
@@ -651,7 +665,7 @@ $('list').addEventListener('click', ev => {
   const other = ev.target.dataset.other;
   if (other) { area = null; map.closePopup(); set({m:other}); $('list').scrollTop = 0; return; }
   const at = ev.target.dataset.ev;
-  if (at != null) { ev.preventDefault(); area = null; map.closePopup(); set({m:'events', w:'all', from:'', to:'', q:at, hide:'', dur:'', fav:''}); $('list').scrollTop = 0; return; }
+  if (at != null) { ev.preventDefault(); area = null; map.closePopup(); set({...DEFAULTS, m:'events', w:'all', q:at, group:S.group}); $('list').scrollTop = 0; return; }  // no filters, so the promised events all show
   const fb = ev.target.closest('[data-fav]');
   if (fb) {
     const e = shown.find(x => x.i === +fb.closest('article').dataset.i), k = favKey(e), at = $('list').scrollTop;
@@ -803,7 +817,6 @@ addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.cla
 narrow.addEventListener('change', () => { showFilters(false); snap('peek'); map.invalidateSize(); });
 addEventListener('resize', () => snap(stop));
 chips(); placeChips(); snap('peek');
-if (S.q) { document.body.classList.add('searching'); }
 try { const w = +localStorage.getItem('radar.listw'); if (w) listWidth(w); } catch {}
 render();
 </script>

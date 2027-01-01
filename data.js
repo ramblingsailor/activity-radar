@@ -15,7 +15,8 @@ window.EVENTS=[
 "cost": "Free (£1 donation suggested)",
 "type": "Family activity",
 "url": "https://www.museumofgloucester.co.uk/events/hands-on-history-object-handling-toys-jan27",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Hands-On History: the Birdlip Mirror",
@@ -32,7 +33,8 @@ window.EVENTS=[
 "cost": "Free (£1 donation suggested)",
 "type": "Family activity",
 "url": "https://www.museumofgloucester.co.uk/events/hands-on-history-object-handling-with-the-birdlip-mirror-feb27",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Merry Makers: Christmas crafting (selected days)",
@@ -49,7 +51,8 @@ window.EVENTS=[
 "cost": "Free",
 "type": "Craft",
 "url": "https://www.museumofgloucester.co.uk/events/merry-makers-christmas-craft-club",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Unwrapping Christmas family trail",
@@ -66,7 +69,8 @@ window.EVENTS=[
 "cost": "Free (donations welcome)",
 "type": "Trail",
 "url": "https://gloucestercathedral.org.uk/whats-on/unwrapping-christmas-family-trail",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Outdoor ice rink",
@@ -83,7 +87,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://gloucesterquays.co.uk/event/outdoor-ice-rink/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Young Artists Exhibition opening evening",
@@ -100,7 +105,8 @@ window.EVENTS=[
 "cost": "Free (pre-book)",
 "type": "Exhibition",
 "url": "https://natureinart.org.uk/event/opening-evening-of-the-young-artist-exhibition-2027/?instance_id=1115",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Young Artists Exhibition",
@@ -117,7 +123,8 @@ window.EVENTS=[
 "cost": "Free",
 "type": "Exhibition",
 "url": "https://natureinart.org.uk/event/young-artists-exhibition/?instance_id=1131",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Wildlife Photographer of the Year exhibition",
@@ -134,7 +141,8 @@ window.EVENTS=[
 "cost": "With admission",
 "type": "Exhibition",
 "url": "https://www.exploregloucestershire.co.uk/event/12313/Wildlife-Photographer-of-the-Year-Exhibition/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Mudfest",
@@ -151,7 +159,8 @@ window.EVENTS=[
 "cost": "With admission",
 "type": "Outdoor play",
 "url": "https://www.wwt.org.uk/wetland-centres/slimbridge/whats-on/events/mudfest-2027",
-"notes": "February half term"
+"notes": "February half term",
+"checked": "2027-01-01"
 },
 {
 "title": "Cattle Country farm park (Christmas opening)",
@@ -168,7 +177,8 @@ window.EVENTS=[
 "cost": "£10",
 "type": "Farm park",
 "url": "https://www.cattlecountry.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Honk! The Musical",
@@ -185,7 +195,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://barntheatre.org.uk/honk",
-"notes": "Relaxed performance 29 Dec 14:30"
+"notes": "Relaxed performance 29 Dec 14:30",
+"checked": "2027-01-01"
 },
 {
 "title": "Beauty and the Beast (pantomime)",
@@ -202,7 +213,8 @@ window.EVENTS=[
 "cost": "£15-£25",
 "type": "Theatre",
 "url": "https://thesubrooms.co.uk/whats-on/beauty-and-the-beast/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Sleeping Beauty (pantomime)",
@@ -219,7 +231,8 @@ window.EVENTS=[
 "cost": "£20-£32.50",
 "type": "Theatre",
 "url": "https://www.rosestheatre.org/events/sleeping-beauty",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Cinderella (pantomime)",
@@ -236,7 +249,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.everymantheatre.org.uk/cinderella/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Wind in the Willows",
@@ -253,7 +267,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.everymantheatre.org.uk/shows/the-wind-in-the-willows/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Peter Pan (pantomime)",
@@ -270,7 +285,8 @@ window.EVENTS=[
 "cost": "From £15",
 "type": "Theatre",
 "url": "https://cheltplayhouse.org.uk/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Cinderella (pantomime)",
@@ -287,7 +303,8 @@ window.EVENTS=[
 "cost": "£18-£75",
 "type": "Theatre",
 "url": "https://cidermilltheatre.com/whats-on/4i-cinderella-family-pantomime/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Tweedy and the Missing Company of Sherlock Holmes",
@@ -304,7 +321,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.everymantheatre.org.uk/shows/tweedy-and-the-missing-company-of-sherlock-holmes/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Dance in the Dark",
@@ -321,7 +339,8 @@ window.EVENTS=[
 "cost": "Adult £13, child £11",
 "type": "Theatre",
 "url": "https://www.gloucesterguildhall.co.uk/events/dance-in-the-dark",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Super Mega Rockin' Rock Show",
@@ -338,7 +357,8 @@ window.EVENTS=[
 "cost": "Adult £10, child £8",
 "type": "Music",
 "url": "https://www.gloucesterguildhall.co.uk/events/super-mega-rockin-rock-show",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Big Red Bath",
@@ -355,7 +375,8 @@ window.EVENTS=[
 "cost": "Adult £10, child £8",
 "type": "Theatre",
 "url": "https://www.gloucesterguildhall.co.uk/events/big-red-bath",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Colours, Colours Everywhere",
@@ -372,7 +393,8 @@ window.EVENTS=[
 "cost": "Adult £13, child £11",
 "type": "Theatre",
 "url": "https://www.gloucesterguildhall.co.uk/events/colours-colours-everywhere",
-"notes": "BSL and relaxed performances"
+"notes": "BSL and relaxed performances",
+"checked": "2026-12-29"
 },
 {
 "title": "The Bubble Show",
@@ -389,7 +411,8 @@ window.EVENTS=[
 "cost": "£12",
 "type": "Theatre",
 "url": "https://cidermilltheatre.com/whats-on/qK-the-bubble-show/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Circus Extravaganza",
@@ -406,7 +429,8 @@ window.EVENTS=[
 "cost": "£11.50",
 "type": "Theatre",
 "url": "https://thesubrooms.co.uk/whats-on/circus-extravaganza/",
-"notes": "Also 13:00 and 15:00"
+"notes": "Also 13:00 and 15:00",
+"checked": "2027-01-01"
 },
 {
 "title": "The Ultimate Bubble Show",
@@ -423,7 +447,8 @@ window.EVENTS=[
 "cost": "£12.50",
 "type": "Theatre",
 "url": "https://thesubrooms.co.uk/whats-on/ultimate-bubble-show/",
-"notes": "Also 13:00; suits additional needs"
+"notes": "Also 13:00; suits additional needs",
+"checked": "2026-12-29"
 },
 {
 "title": "ZOG and the Flying Doctors",
@@ -440,7 +465,8 @@ window.EVENTS=[
 "cost": "£20-£22",
 "type": "Theatre",
 "url": "https://www.rosestheatre.org/events/zog-and-the-flying-doctors",
-"notes": "16 May at 10:30 and 13:30"
+"notes": "16 May at 10:30 and 13:30",
+"checked": "2026-12-29"
 },
 {
 "title": "Henry Tudor family gallery trail",
@@ -457,7 +483,8 @@ window.EVENTS=[
 "cost": "£2.50",
 "type": "Trail",
 "url": "https://coriniummuseum.org/calendar/category/families/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "12 Scents of Christmas",
@@ -474,7 +501,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://cotswoldsdesigneroutlet.com/event/12-scents-of-christmas/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Enchanted Garden by Night trail",
@@ -491,7 +519,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Light trail",
 "url": "https://www.rococogarden.org.uk/event/enchanted-garden-by-night/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Gruffalo orienteering",
@@ -508,7 +537,8 @@ window.EVENTS=[
 "cost": "£2.50",
 "type": "Trail",
 "url": "https://www.forestryengland.uk/mallards-pike/gruffalo-orienteering-mallards-pike",
-"notes": "Forestry England gives no end date"
+"notes": "Forestry England gives no end date",
+"checked": "2026-12-29"
 },
 {
 "title": "Room on the Broom trail",
@@ -525,7 +555,8 @@ window.EVENTS=[
 "cost": "£4",
 "type": "Trail",
 "url": "https://www.forestryengland.uk/beechenhurst/room-on-the-broom",
-"notes": "Forestry England gives no dates"
+"notes": "Forestry England gives no dates",
+"checked": "2026-12-29"
 },
 {
 "title": "Woodland Ball Run",
@@ -542,7 +573,8 @@ window.EVENTS=[
 "cost": "Balls £6 plus park entry",
 "type": "Trail",
 "url": "https://www.bathurstestate.co.uk/events/woodland-ball-run-cirencester-park/",
-"notes": "Open daily; no end date published"
+"notes": "Open daily; no end date published",
+"checked": "2026-12-29"
 },
 {
 "title": "CountryTastic",
@@ -551,15 +583,16 @@ window.EVENTS=[
 "time": "",
 "until": "",
 "venue": "Three Counties Showground",
-"town": "Malvern",
-"lat": 52.08286,
-"lon": -2.3141,
+"town": "Great Malvern",
+"lat": 52.082848,
+"lon": -2.314634,
 "ages": "All ages",
 "est": true,
 "cost": "",
 "type": "Country show",
 "url": "https://countrytastic.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Twixmas mince pie train specials",
@@ -576,7 +609,8 @@ window.EVENTS=[
 "cost": "Adult £15.80, child £8.40",
 "type": "Steam train",
 "url": "https://www.avonvalleyrailway.org/events/mince-pie-specials/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Shaun the Sheep Wildlife Mission",
@@ -593,7 +627,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.primarytimes.co.uk/gloucestershire/listings/shaun-the-sheep-wildlife-mission-616232",
-"notes": "Not confirmed on the zoo's own site"
+"notes": "Not confirmed on the zoo's own site",
+"checked": "2026-12-29"
 },
 {
 "title": "A Very Merry Zoo",
@@ -610,7 +645,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://bristolzoo.org.uk/events/a-very-merry-zoo-christmas",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Christmas holidays at We The Curious",
@@ -627,7 +663,8 @@ window.EVENTS=[
 "cost": "Included in day ticket",
 "type": "Science centre",
 "url": "https://www.wethecurious.org/whats-on/events/christmas-holidays-2026",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Winter Wonderland, Millennium Square",
@@ -644,7 +681,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://visitbristol.co.uk/event/bristols-winter-wonderland-in-millennium-square/303103301/",
-"notes": "Not confirmed on an organiser's site"
+"notes": "Not confirmed on an organiser's site",
+"checked": "2026-12-29"
 },
 {
 "title": "Cinderella: A Fairytale",
@@ -661,7 +699,8 @@ window.EVENTS=[
 "cost": "From £11",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "A Christmas Carol",
@@ -678,24 +717,8 @@ window.EVENTS=[
 "cost": "From £18 (concessions £15)",
 "type": "Theatre",
 "url": "https://tobaccofactorytheatres.com/shows/a-christmas-carol-tft/",
-"notes": ""
-},
-{
-"title": "Dinosaurs tour",
-"start": "2025-06-01",
-"end": "2027-03-31",
-"time": "",
-"until": "",
-"venue": "Bristol Museum & Art Gallery",
-"town": "Bristol",
-"lat": 51.45649,
-"lon": -2.60503,
-"ages": "6+",
-"est": false,
-"cost": "£5, under 16s free",
-"type": "Museum",
-"url": "https://www.bristolmuseums.org.uk/whats-on/bristol-museum-and-art-gallery/highlight-tours-bristols-dinosaurs/",
-"notes": "Book at the welcome desk or online"
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Get Hands-On! half term activities",
@@ -712,7 +735,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://aerospacebristol.org/whats-on-at-aerospace-bristol-2027",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Wales & West Spacefest",
@@ -729,7 +753,8 @@ window.EVENTS=[
 "cost": "With museum ticket",
 "type": "Museum",
 "url": "https://aerospacebristol.org/wales-west-spacefest",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Treasure Quest family trail",
@@ -746,7 +771,8 @@ window.EVENTS=[
 "cost": "Family £46-£71 (includes admission)",
 "type": "Trail",
 "url": "https://www.visitbath.co.uk/whats-on/treasure-quest-at-the-roman-baths-p4092893",
-"notes": "Not confirmed: the Roman Baths site refused the visit"
+"notes": "Not confirmed: the Roman Baths site refused the visit",
+"checked": "2026-12-29"
 },
 {
 "title": "The World of The Snowman exhibition",
@@ -763,7 +789,8 @@ window.EVENTS=[
 "cost": "Adult £12, child £5.50, under 6s free",
 "type": "Exhibition",
 "url": "https://www.victoriagal.org.uk/event/snowman",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Peter Pan on Ice",
@@ -780,7 +807,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Ice show",
 "url": "https://www.bathforum.co.uk/whats-on/peter-pan-on-ice-dsl9",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Beauty and the Beast (pantomime)",
@@ -797,7 +825,8 @@ window.EVENTS=[
 "cost": "From £14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Twixmas on the Farm",
@@ -814,7 +843,8 @@ window.EVENTS=[
 "cost": "£9.50 (under 2s free)",
 "type": "Seasonal",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/twixmas-on-the-farm/",
-"notes": "Closed 1 Jan because of snow"
+"notes": "Closed 1 Jan because of snow",
+"checked": "2027-01-01"
 },
 {
 "title": "Live lambing and kidding",
@@ -831,7 +861,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Lambing After Dark",
@@ -848,7 +879,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/lambing-after-dark/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Lambing After Dark",
@@ -865,7 +897,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/lambing-after-dark/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Lambing After Dark",
@@ -882,7 +915,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/lambing-after-dark/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Lambing After Dark",
@@ -899,7 +933,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/lambing-after-dark/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Lambing After Dark",
@@ -916,7 +951,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/lambing-after-dark/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "May half term on the farm",
@@ -933,7 +969,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/may-half-term/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Tweedy's Massive Solo Show",
@@ -950,7 +987,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/tweedys-solo-show/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Circus on the Farm",
@@ -967,7 +1005,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://cotswoldfarmpark.co.uk/seasonal-events/circus-on-the-farm/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Festive Steam Specials",
@@ -984,7 +1023,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Steam train",
 "url": "https://gwsr.com/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Christmas holiday opening",
@@ -1001,7 +1041,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Steam train",
 "url": "https://www.perrygrove.co.uk/",
-"notes": "Closed 1 Jan"
+"notes": "Closed 1 Jan",
+"checked": "2026-12-29"
 },
 {
 "title": "Winter Steam Up",
@@ -1018,7 +1059,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Steam train",
 "url": "https://www.perrygrove.co.uk/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Deep Level caving trip",
@@ -1035,7 +1077,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Adventure",
 "url": "https://clearwellcaves.com/events/",
-"notes": "Booking needed"
+"notes": "Booking needed",
+"checked": "2026-12-29"
 },
 {
 "title": "Coffee pop-up and adventure playground",
@@ -1052,7 +1095,8 @@ window.EVENTS=[
 "cost": "£1",
 "type": "Outdoor play",
 "url": "https://sudeleycastle.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Owl experiences and adventure playground (half term)",
@@ -1069,7 +1113,8 @@ window.EVENTS=[
 "cost": "£20",
 "type": "Animals",
 "url": "https://sudeleycastle.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "New Year's Day Birding",
@@ -1086,7 +1131,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.wwt.org.uk/wetland-centres/slimbridge/whats-on/events",
-"notes": "Site closes 3pm on 1 Jan (weather)"
+"notes": "Site closes 3pm on 1 Jan (weather)",
+"checked": "2027-01-01"
 },
 {
 "title": "Evening with the Swans",
@@ -1103,7 +1149,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.wwt.org.uk/wetland-centres/slimbridge/whats-on/events",
-"notes": "Check which days it runs"
+"notes": "Check which days it runs",
+"checked": "2027-01-01"
 },
 {
 "title": "Wetland Explorer Day: Birds and Conservation",
@@ -1120,7 +1167,8 @@ window.EVENTS=[
 "cost": "£10 per child, adults free",
 "type": "Nature",
 "url": "https://www.wwt.org.uk/wetland-centres/slimbridge/whats-on/events/wetland-explorer-day-birds-conservation",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "A Villa in Colour",
@@ -1137,7 +1185,8 @@ window.EVENTS=[
 "cost": "Check (National Trust)",
 "type": "History",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/chedworth-roman-villa/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Women of the Villa",
@@ -1154,7 +1203,8 @@ window.EVENTS=[
 "cost": "Check (National Trust)",
 "type": "History",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/chedworth-roman-villa/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Roman Emperors: Good Egg, Bad Egg?",
@@ -1171,7 +1221,8 @@ window.EVENTS=[
 "cost": "Check (National Trust)",
 "type": "History",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/chedworth-roman-villa/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Snail Trail Adventure",
@@ -1188,7 +1239,8 @@ window.EVENTS=[
 "cost": "Check (National Trust)",
 "type": "History",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/chedworth-roman-villa/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Gladiators weekend",
@@ -1205,7 +1257,8 @@ window.EVENTS=[
 "cost": "Check (National Trust)",
 "type": "History",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/chedworth-roman-villa/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Christmas unwrapped",
@@ -1222,7 +1275,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://www.nationaltrust.org.uk/visit/bath-bristol/dyrham-park/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Wassail celebration",
@@ -1239,7 +1293,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.nationaltrust.org.uk/visit/bath-bristol/dyrham-park/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Mummers' play",
@@ -1256,7 +1311,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://www.nationaltrust.org.uk/visit/bath-bristol/dyrham-park/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "February half-term fun",
@@ -1273,7 +1329,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Family activity",
 "url": "https://www.nationaltrust.org.uk/visit/bath-bristol/dyrham-park/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Brambly Hedge trail",
@@ -1290,7 +1347,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/hidcote/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Snowdrop celebration",
@@ -1307,7 +1365,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/newark-park/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Lambing",
@@ -1324,7 +1383,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://www.cattlecountry.co.uk/allevents",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "May half term",
@@ -1341,7 +1401,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://www.cattlecountry.co.uk/allevents",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Summer holidays",
@@ -1358,7 +1419,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://www.cattlecountry.co.uk/allevents",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Christmas Lucky Dip trail",
@@ -1375,7 +1437,8 @@ window.EVENTS=[
 "cost": "£2 per trail",
 "type": "Trail",
 "url": "https://www.museumofgloucester.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Pictures, Places and Story Spaces",
@@ -1392,7 +1455,8 @@ window.EVENTS=[
 "cost": "Pay what you can (£1 suggested)",
 "type": "Exhibition",
 "url": "https://www.museumofgloucester.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Medieval Mercenary tour of the Eastgate Chamber",
@@ -1409,7 +1473,8 @@ window.EVENTS=[
 "cost": "Adult £8, child £5.50",
 "type": "History",
 "url": "https://www.museumofgloucester.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Nature journal workshop (under 16s)",
@@ -1426,7 +1491,8 @@ window.EVENTS=[
 "cost": "£5 per child",
 "type": "Workshop",
 "url": "https://www.museumofgloucester.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Nature journal workshop (under 16s)",
@@ -1443,7 +1509,8 @@ window.EVENTS=[
 "cost": "£5 per child",
 "type": "Workshop",
 "url": "https://www.museumofgloucester.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Hands-On History: fossils",
@@ -1460,7 +1527,8 @@ window.EVENTS=[
 "cost": "Free (£1 donation suggested)",
 "type": "Family activity",
 "url": "https://www.museumofgloucester.co.uk/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Local book sale",
@@ -1477,7 +1545,8 @@ window.EVENTS=[
 "cost": "Free entry",
 "type": "Sale",
 "url": "https://www.deanheritagecentre.org/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Hidden Winter Heritage photography exhibition",
@@ -1494,7 +1563,8 @@ window.EVENTS=[
 "cost": "Free entry",
 "type": "Exhibition",
 "url": "https://www.deanheritagecentre.org/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Market in the museum: spring",
@@ -1511,7 +1581,8 @@ window.EVENTS=[
 "cost": "Free entry",
 "type": "Market",
 "url": "https://www.deanheritagecentre.org/events",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Gladiator battle workshop",
@@ -1528,7 +1599,8 @@ window.EVENTS=[
 "cost": "£10-£12.50",
 "type": "Workshop",
 "url": "https://coriniummuseum.org/calendar/category/families/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Beginning printmaking workshop",
@@ -1545,7 +1617,8 @@ window.EVENTS=[
 "cost": "£10-£12.50",
 "type": "Workshop",
 "url": "https://coriniummuseum.org/calendar/category/families/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Mini mosaics workshop",
@@ -1562,7 +1635,8 @@ window.EVENTS=[
 "cost": "£12-£15",
 "type": "Workshop",
 "url": "https://coriniummuseum.org/calendar/category/families/",
-"notes": "Booking essential"
+"notes": "Booking essential",
+"checked": "2026-12-29"
 },
 {
 "title": "Civil War model army battle demonstration",
@@ -1579,7 +1653,8 @@ window.EVENTS=[
 "cost": "",
 "type": "History",
 "url": "https://coriniummuseum.org/calendar/category/families/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Framed and Fired art exhibition",
@@ -1596,7 +1671,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://coriniummuseum.org/calendar/category/exhibitions/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Cirencester Camera Club exhibition",
@@ -1613,7 +1689,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://coriniummuseum.org/calendar/category/exhibitions/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Tony Hart retrospective",
@@ -1630,7 +1707,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://coriniummuseum.org/calendar/category/exhibitions/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Snowy Day",
@@ -1647,7 +1725,8 @@ window.EVENTS=[
 "cost": "£13-£17",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on/the-snowy-day",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Showstopper! The Kids Show",
@@ -1664,7 +1743,8 @@ window.EVENTS=[
 "cost": "From £16",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on/showstopper-the-kids-show-january-2027",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Mog the Forgetful Cat",
@@ -1681,7 +1761,8 @@ window.EVENTS=[
 "cost": "From £19",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on/mog-the-forgetful-cat-2026",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Smeds and the Smoos",
@@ -1698,7 +1779,8 @@ window.EVENTS=[
 "cost": "£18",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on/the-smeds-and-the-smoos-1",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Horrible Histories: Barmy Britain",
@@ -1715,7 +1797,8 @@ window.EVENTS=[
 "cost": "From £13",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on/horrible-histories-barmy-britain-1",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Dog Man: The Musical",
@@ -1732,7 +1815,8 @@ window.EVENTS=[
 "cost": "From £13",
 "type": "Theatre",
 "url": "https://bristololdvic.org.uk/whats-on/dog-man-the-musical",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Arthur (The Egg)",
@@ -1749,7 +1833,8 @@ window.EVENTS=[
 "cost": "£10-£25.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/arthur/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Scrunch (The Egg)",
@@ -1766,7 +1851,8 @@ window.EVENTS=[
 "cost": "£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/scrunch/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Play Time: Twinkle Twinkle (The Egg)",
@@ -1783,7 +1869,8 @@ window.EVENTS=[
 "cost": "£10.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/play-time-twinkle-twinkle/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Great Big Bug Show (The Egg)",
@@ -1800,7 +1887,8 @@ window.EVENTS=[
 "cost": "£11.50-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/the-great-big-bug-show/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Amaris & Rae (The Egg)",
@@ -1817,7 +1905,8 @@ window.EVENTS=[
 "cost": "£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/amaris-rae/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "I Wish I Was a Mountain (The Egg)",
@@ -1834,7 +1923,8 @@ window.EVENTS=[
 "cost": "£11.50-£14.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/i-wish-i-was-a-mountain/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "You'll See... (The Egg)",
@@ -1851,7 +1941,8 @@ window.EVENTS=[
 "cost": "£11-£13.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/youll-see/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Moonsmile (The Egg)",
@@ -1868,7 +1959,8 @@ window.EVENTS=[
 "cost": "£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/moonsmile/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Magical Honey (The Egg)",
@@ -1885,7 +1977,8 @@ window.EVENTS=[
 "cost": "£11.50-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/magical-honey/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Laaaunch! (The Egg)",
@@ -1902,7 +1995,8 @@ window.EVENTS=[
 "cost": "£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/laaaunch/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Dance in the Dark (The Egg)",
@@ -1919,7 +2013,8 @@ window.EVENTS=[
 "cost": "£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/dance-in-the-dark/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Pinocchio (The Egg)",
@@ -1936,7 +2031,8 @@ window.EVENTS=[
 "cost": "£11.50-£14.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/pinocchio/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Club Ninja (The Egg)",
@@ -1953,7 +2049,8 @@ window.EVENTS=[
 "cost": "£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/club-ninja/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Rage Room (The Egg)",
@@ -1970,7 +2067,8 @@ window.EVENTS=[
 "cost": "£12.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/the-rage-room/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Arthur's Club Live (The Egg)",
@@ -1987,7 +2085,8 @@ window.EVENTS=[
 "cost": "£11.50-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/arthurs-club-live-stories-from-the-island/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Cinderella (pantomime), Christmas 2027",
@@ -2004,7 +2103,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Curious Incident of the Dog in the Night-Time",
@@ -2021,7 +2121,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.everymantheatre.org.uk/shows/the-curious-incident-of-the-dog-in-the-night-time/",
-"notes": "Murder mystery, coming-of-age play"
+"notes": "Murder mystery, coming-of-age play",
+"checked": "2026-12-29"
 },
 {
 "title": "Six (musical)",
@@ -2038,7 +2139,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.everymantheatre.org.uk/shows/six/",
-"notes": "Recommended for ages 10+"
+"notes": "Recommended for ages 10+",
+"checked": "2026-12-29"
 },
 {
 "title": "The Turn of the Screw",
@@ -2055,7 +2157,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.everymantheatre.org.uk/shows/the-turn-of-the-screw/",
-"notes": "Ghost story"
+"notes": "Ghost story",
+"checked": "2026-12-29"
 },
 {
 "title": "Selene (The Egg)",
@@ -2072,7 +2175,8 @@ window.EVENTS=[
 "cost": "£11-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/selene/",
-"notes": "Performances 1pm and 6pm"
+"notes": "Performances 1pm and 6pm",
+"checked": "2026-12-29"
 },
 {
 "title": "Wicked Girls (The Egg)",
@@ -2089,7 +2193,8 @@ window.EVENTS=[
 "cost": "£5.50-£8.50",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/wicked-girls/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Chaos (The Egg)",
@@ -2106,7 +2211,8 @@ window.EVENTS=[
 "cost": "£11.50-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/chaos/",
-"notes": "Youth theatre production"
+"notes": "Youth theatre production",
+"checked": "2026-12-29"
 },
 {
 "title": "Macbeth (The Egg)",
@@ -2123,7 +2229,8 @@ window.EVENTS=[
 "cost": "£11.50-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/macbeth/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Romeo & Juliet (The Egg)",
@@ -2140,7 +2247,8 @@ window.EVENTS=[
 "cost": "£11.50-£14",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/romeo-juliet/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Cheltenham Jazz Festival",
@@ -2157,7 +2265,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Music",
 "url": "https://www.cheltenhamfestivals.org/whats-on",
-"notes": "Programme and venues not yet published here"
+"notes": "Programme and venues not yet published here",
+"checked": "2027-01-01"
 },
 {
 "title": "Cheltenham Science Festival",
@@ -2174,7 +2283,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.cheltenhamfestivals.org/whats-on",
-"notes": "Programme not yet published here"
+"notes": "Programme not yet published here",
+"checked": "2027-01-01"
 },
 {
 "title": "Cheltenham Literature Festival",
@@ -2191,7 +2301,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.cheltenhamfestivals.org/whats-on",
-"notes": "Programme not yet published here"
+"notes": "Programme not yet published here",
+"checked": "2027-01-01"
 },
 {
 "title": "Gloucester Comic Con",
@@ -2208,7 +2319,8 @@ window.EVENTS=[
 "cost": "From £5",
 "type": "Festival",
 "url": "https://www.creedconventions.com/event/gloucester-comic-con-may-27/",
-"notes": "Comics, gaming, anime and cosplay"
+"notes": "Comics, gaming, anime and cosplay",
+"checked": "2026-12-29"
 },
 {
 "title": "Gloucester Comic Con (November)",
@@ -2225,7 +2337,8 @@ window.EVENTS=[
 "cost": "£13 early bird",
 "type": "Festival",
 "url": "https://www.creedconventions.com/event/gloucester-comic-con-nov-27/",
-"notes": "Comics, gaming, anime and cosplay"
+"notes": "Comics, gaming, anime and cosplay",
+"checked": "2026-12-29"
 },
 {
 "title": "Bristol Comic Con",
@@ -2242,7 +2355,8 @@ window.EVENTS=[
 "cost": "£13, age 12+ £10, age 5-11 £6",
 "type": "Festival",
 "url": "https://www.creedconventions.com/event/bristol-comic-con-feb-27/",
-"notes": "Comics, gaming, anime and cosplay"
+"notes": "Comics, gaming, anime and cosplay",
+"checked": "2026-12-29"
 },
 {
 "title": "Gloucester History Festival: spring weekend",
@@ -2259,7 +2373,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.gloucesterhistoryfestival.co.uk/",
-"notes": "Programme not yet published"
+"notes": "Programme not yet published",
+"checked": "2026-12-29"
 },
 {
 "title": "Gloucester History Festival (autumn)",
@@ -2276,7 +2391,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.gloucesterhistoryfestival.co.uk/",
-"notes": "Programme not yet published"
+"notes": "Programme not yet published",
+"checked": "2026-12-29"
 },
 {
 "title": "Bristol International Balloon Fiesta",
@@ -2293,7 +2409,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.bristolballoonfiesta.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Youth Rangers at Crickley Hill",
@@ -2310,7 +2427,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.gloucestershirewildlifetrust.co.uk/events",
-"notes": "Nature conservation skills; part of a young rangers programme, check how to book"
+"notes": "Nature conservation skills; part of a young rangers programme, check how to book",
+"checked": "2026-12-29"
 },
 {
 "title": "Christmas Tree Festival",
@@ -2327,7 +2445,8 @@ window.EVENTS=[
 "cost": "Under 18s free; adults £5",
 "type": "Seasonal",
 "url": "https://www.worcestercathedral.org.uk/whats-on",
-"notes": "Book a timed slot"
+"notes": "Book a timed slot",
+"checked": "2026-12-29"
 },
 {
 "title": "Santa's Special Delivery family trail",
@@ -2344,7 +2463,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.museumsworcestershire.org.uk/events/",
-"notes": "Closed Mondays"
+"notes": "Closed Mondays",
+"checked": "2026-12-29"
 },
 {
 "title": "Sailing the Stars light trail",
@@ -2361,7 +2481,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Light trail",
 "url": "https://www.bristoldockyards.org/whats-on",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Bring a Bear Weekend",
@@ -2378,7 +2499,8 @@ window.EVENTS=[
 "cost": "50% off entry with a bear",
 "type": "Family activity",
 "url": "https://www.bristoldockyards.org/whats-on/bring-a-bear-weekend",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Ocean Photographer of the Year exhibition",
@@ -2395,7 +2517,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://www.bristoldockyards.org/whats-on",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "RHS Malvern Spring Festival",
@@ -2412,7 +2535,8 @@ window.EVENTS=[
 "cost": "From £28.67",
 "type": "Festival",
 "url": "https://threecounties.co.uk/buy-tickets/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Royal Three Counties Show",
@@ -2429,7 +2553,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Country show",
 "url": "https://threecounties.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Malvern Autumn Show",
@@ -2446,7 +2571,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Country show",
 "url": "https://threecounties.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "New Year's Family Rave",
@@ -2463,7 +2589,8 @@ window.EVENTS=[
 "cost": "£6",
 "type": "Music",
 "url": "https://www.courtyard.org.uk/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Cinderella pantomime",
@@ -2480,7 +2607,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.courtyard.org.uk/whats-on/",
-"notes": "Remaining dates"
+"notes": "Remaining dates",
+"checked": "2026-12-29"
 },
 {
 "title": "Aladdin pantomime",
@@ -2497,7 +2625,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://malvern-theatres.co.uk/event/aladdin-pantomime/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Bear and the Piano (RSC)",
@@ -2510,11 +2639,12 @@ window.EVENTS=[
 "lat": 52.189095,
 "lon": -1.706862,
 "ages": "3+",
-"est": true,
+"est": false,
 "cost": "",
 "type": "Theatre",
 "url": "https://www.rsc.org.uk/whats-on/",
-"notes": "Puppetry and music, no words"
+"notes": "Puppetry and music, no words",
+"checked": "2026-12-29"
 },
 {
 "title": "Twixmas at All Things Wild",
@@ -2531,7 +2661,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://www.allthingswild.co.uk/events/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Circus of Curiosities exhibition",
@@ -2548,7 +2679,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://www.americanmuseum.org/whats-on/",
-"notes": "Moving models and toys"
+"notes": "Moving models and toys",
+"checked": "2027-01-01"
 },
 {
 "title": "Accidentally Wes Anderson exhibition",
@@ -2565,7 +2697,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://www.americanmuseum.org/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Bowood Easter Adventures",
@@ -2582,7 +2715,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://www.bowood.org/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Amazing Animals",
@@ -2599,7 +2733,8 @@ window.EVENTS=[
 "cost": "From £21.50",
 "type": "Show",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Wizard of Oz Easter family panto",
@@ -2616,7 +2751,8 @@ window.EVENTS=[
 "cost": "From £32.50",
 "type": "Theatre",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Rude Science 2",
@@ -2633,7 +2769,8 @@ window.EVENTS=[
 "cost": "From £22.50",
 "type": "Show",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Cirque: The Greatest Show",
@@ -2650,7 +2787,8 @@ window.EVENTS=[
 "cost": "From £34.50",
 "type": "Show",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Top Secret: The Magic of Science",
@@ -2667,7 +2805,8 @@ window.EVENTS=[
 "cost": "From £17",
 "type": "Show",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Fun for Little Ones: a tribute to Ms Rachel",
@@ -2684,7 +2823,8 @@ window.EVENTS=[
 "cost": "From £21.50",
 "type": "Show",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Smartest Giant in Town",
@@ -2701,7 +2841,8 @@ window.EVENTS=[
 "cost": "From £21.50",
 "type": "Theatre",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Mog the Forgetful Cat",
@@ -2718,7 +2859,8 @@ window.EVENTS=[
 "cost": "From £19.50",
 "type": "Theatre",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Horrible Histories: Horrible Henrys",
@@ -2735,7 +2877,8 @@ window.EVENTS=[
 "cost": "From £19.50",
 "type": "Theatre",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/whats-on/family",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Order of the North Star (Prime Theatre)",
@@ -2752,7 +2895,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.steam-museum.org.uk/whats-on/",
-"notes": "Check show times"
+"notes": "Check show times",
+"checked": "2026-12-29"
 },
 {
 "title": "Croome's Fairytale Christmas",
@@ -2769,7 +2913,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://www.nationaltrust.org.uk/visit/worcestershire-herefordshire/croome/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "The Gruffalo Art Adventure at Croome",
@@ -2786,7 +2931,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.nationaltrust.org.uk/visit/worcestershire-herefordshire/croome/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Christmas trail with the Muses",
@@ -2803,7 +2949,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.nationaltrust.org.uk/visit/warwickshire/upton-house-and-gardens/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Seek out spring half term",
@@ -2820,7 +2967,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Family activity",
 "url": "https://www.nationaltrust.org.uk/visit/warwickshire/upton-house-and-gardens/events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Kids Go Free at Noah's Ark",
@@ -2837,7 +2985,8 @@ window.EVENTS=[
 "cost": "One child free with a paying adult, booked online",
 "type": "Animals",
 "url": "https://www.noahsarkzoofarm.co.uk/whats-on/upcoming-events",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Become an Ark Adventurer",
@@ -2854,7 +3003,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Family activity",
 "url": "https://www.noahsarkzoofarm.co.uk/whats-on/upcoming-events",
-"notes": "Check what is included"
+"notes": "Check what is included",
+"checked": "2026-12-29"
 },
 {
 "title": "Avoncroft Living History Festival",
@@ -2871,7 +3021,8 @@ window.EVENTS=[
 "cost": "",
 "type": "History",
 "url": "https://www.avoncroft.org.uk/whats-on",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Meet the Grinch",
@@ -2888,7 +3039,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://rovesfarm.co.uk/whats-on/meet-the-grinch/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Lambing weekend at Roves Farm",
@@ -2905,7 +3057,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://rovesfarm.co.uk/whats-on/lambing/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Half-term mini lambing at Roves Farm",
@@ -2922,7 +3075,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://rovesfarm.co.uk/whats-on/lambing/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Spring lambing at Roves Farm",
@@ -2939,7 +3093,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://rovesfarm.co.uk/whats-on/lambing/",
-"notes": "No meet-the-lambs sessions"
+"notes": "No meet-the-lambs sessions",
+"checked": "2026-12-29"
 },
 {
 "title": "Storytelling Day for families",
@@ -2956,7 +3111,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Family activity",
 "url": "https://www.bristolmuseums.org.uk/m-shed/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Wildlife Photographer of the Year",
@@ -2973,7 +3129,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Exhibition",
 "url": "https://www.bristolmuseums.org.uk/m-shed/whats-on/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-29"
 },
 {
 "title": "Chepstow Wassail and Mari Lwyd",
@@ -2990,7 +3147,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.visitmonmouthshire.com/whats-on",
-"notes": "Check time and place"
+"notes": "Check time and place",
+"checked": "2026-12-29"
 },
 {
 "title": "12 Trees of Christmas Trail",
@@ -3007,7 +3165,8 @@ window.EVENTS=[
 "cost": "Park entry: adults £4, children 5-15 £2, under 5s free",
 "type": "Trail",
 "url": "https://www.bathurstestate.co.uk/events/12-trees-of-christmas-trail/",
-"notes": "Last entry 3pm; free trail map from the ticket office"
+"notes": "Last entry 3pm; free trail map from the ticket office",
+"checked": "2026-12-29"
 },
 {
 "title": "Gloucester Rugby v Bristol Bears",
@@ -3024,7 +3183,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v DHL Stormers",
@@ -3041,7 +3201,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v Exeter Chiefs (cup)",
@@ -3058,7 +3219,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v Bath Rugby (cup)",
@@ -3075,7 +3237,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v Bristol Bears (cup)",
@@ -3092,7 +3255,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v Northampton Saints",
@@ -3109,7 +3273,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v Sale Sharks",
@@ -3126,7 +3291,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucester Rugby v Exeter Chiefs",
@@ -3143,7 +3309,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Town v Gillingham",
@@ -3160,7 +3327,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.ctfc.com/matches/fixtures",
-"notes": "League football, 3pm kick-off; check before going"
+"notes": "League football, 3pm kick-off; check before going",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Town v Oldham",
@@ -3177,7 +3345,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.ctfc.com/matches/fixtures",
-"notes": "League football, 3pm kick-off; check before going"
+"notes": "League football, 3pm kick-off; check before going",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Town v Tranmere",
@@ -3194,7 +3363,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.ctfc.com/matches/fixtures",
-"notes": "League football, 3pm kick-off; check before going"
+"notes": "League football, 3pm kick-off; check before going",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Town v Barnet",
@@ -3211,7 +3381,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.ctfc.com/matches/fixtures",
-"notes": "League football, 3pm kick-off; check before going"
+"notes": "League football, 3pm kick-off; check before going",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Cricket Festival: Gloucestershire v Hampshire (County Championship)",
@@ -3228,7 +3399,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/news/gloucestershires-2027-fixtures-confirmed/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Cricket Festival: Gloucestershire v Worcestershire (County Championship)",
@@ -3245,7 +3417,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/news/gloucestershires-2027-fixtures-confirmed/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Cricket Festival: Gloucestershire v Leicestershire (One Day Cup)",
@@ -3262,7 +3435,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/news/gloucestershires-2027-fixtures-confirmed/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Cricket Festival: Gloucestershire v Worcestershire (One Day Cup)",
@@ -3279,7 +3453,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/news/gloucestershires-2027-fixtures-confirmed/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Cricket Festival: Gloucestershire Women v Northamptonshire",
@@ -3296,7 +3471,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/news/gloucestershires-2027-fixtures-confirmed/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "November Meeting racing",
@@ -3313,7 +3489,8 @@ window.EVENTS=[
 "cost": "Under 18s free with a paying adult",
 "type": "Sport",
 "url": "https://www.visitcheltenham.com/event/the-november-meeting/274540301/",
-"notes": "Family fun in the Club and Tattersalls enclosure only"
+"notes": "Family fun in the Club and Tattersalls enclosure only",
+"checked": "2026-12-30"
 },
 {
 "title": "Christmas Meeting racing",
@@ -3330,7 +3507,8 @@ window.EVENTS=[
 "cost": "Under 18s free (apply online)",
 "type": "Sport",
 "url": "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/the-christmas-meeting/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Badminton Horse Trials",
@@ -3347,7 +3525,8 @@ window.EVENTS=[
 "cost": "Paid, book ahead",
 "type": "Sport",
 "url": "https://www.badminton-horse.co.uk/general-information/",
-"notes": "Tickets from early January 2027"
+"notes": "Tickets from early January 2027",
+"checked": "2026-12-30"
 },
 {
 "title": "Cooper's Hill Cheese Rolling",
@@ -3364,7 +3543,8 @@ window.EVENTS=[
 "cost": "Free",
 "type": "Sport",
 "url": "https://www.soglos.com/event/sport/gloucestershire-cheese-rolling/17943/",
-"notes": "Races from about 12pm; steep, crowded hill"
+"notes": "Races from about 12pm; steep, crowded hill",
+"checked": "2026-12-30"
 },
 {
 "title": "Cheltenham Running Festival: junior race",
@@ -3381,7 +3561,8 @@ window.EVENTS=[
 "cost": "£10 plus booking fee",
 "type": "Sport",
 "url": "https://www.runthrough.co.uk/event/cheltenham-running-festival-june-2027",
-"notes": "Junior race 12:30pm; 5k from age 11"
+"notes": "Junior race 12:30pm; 5k from age 11",
+"checked": "2026-12-30"
 },
 {
 "title": "Camp 4-2-11 holiday camp: February half term",
@@ -3398,7 +3579,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: February half term",
@@ -3415,7 +3597,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: February half term",
@@ -3432,7 +3615,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: February half term",
@@ -3449,7 +3633,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: February half term",
@@ -3466,7 +3651,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: Easter",
@@ -3483,7 +3669,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: Easter",
@@ -3500,7 +3687,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: Easter",
@@ -3517,7 +3705,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: Easter",
@@ -3534,7 +3723,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: Easter",
@@ -3551,7 +3741,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: Easter",
@@ -3568,7 +3759,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: summer",
@@ -3585,7 +3777,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: summer",
@@ -3602,7 +3795,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: summer",
@@ -3619,7 +3813,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: summer",
@@ -3636,7 +3831,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: summer",
@@ -3653,7 +3849,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Camp 4-2-11 holiday camp: summer",
@@ -3670,7 +3867,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://camp4211.co.uk/our-camps/",
-"notes": "Weekdays; book ahead"
+"notes": "Weekdays; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Just Camps multi-activity camp: February half term",
@@ -3687,7 +3885,8 @@ window.EVENTS=[
 "cost": "£30-£41.50 a day (early bird from £24)",
 "type": "Holiday camp",
 "url": "https://www.justcamps.co.uk/our-camps/gloucester-longlevens/",
-"notes": "Weekdays; full days from age 5"
+"notes": "Weekdays; full days from age 5",
+"checked": "2027-01-01"
 },
 {
 "title": "Ultimate Activity Camp: Easter",
@@ -3704,7 +3903,8 @@ window.EVENTS=[
 "cost": "From £49 per day",
 "type": "Holiday camp",
 "url": "https://www.ultimateactivity.co.uk/locations/st-edwards-school-cheltenham",
-"notes": "Weekdays, 8.30am to 5.15pm"
+"notes": "Weekdays, 8.30am to 5.15pm",
+"checked": "2027-01-01"
 },
 {
 "title": "Ultimate Activity Camp: summer",
@@ -3721,7 +3921,8 @@ window.EVENTS=[
 "cost": "From £49 per day",
 "type": "Holiday camp",
 "url": "https://www.ultimateactivity.co.uk/locations/st-edwards-school-cheltenham",
-"notes": "Weekdays, 8.30am to 5.15pm"
+"notes": "Weekdays, 8.30am to 5.15pm",
+"checked": "2027-01-01"
 },
 {
 "title": "Gecko Cricket Easter camp",
@@ -3738,7 +3939,8 @@ window.EVENTS=[
 "cost": "£54 a day, £180 for four days",
 "type": "Holiday camp",
 "url": "https://geckocricket.com/easter-in-gloucestershire-oxfordshire-time-well-used/",
-"notes": "10am to 3pm, free drop-off from 9am"
+"notes": "10am to 3pm, free drop-off from 9am",
+"checked": "2026-12-30"
 },
 {
 "title": "Gecko Cricket Easter camp",
@@ -3755,7 +3957,8 @@ window.EVENTS=[
 "cost": "£54 a day, £180 for four days",
 "type": "Holiday camp",
 "url": "https://geckocricket.com/easter-in-gloucestershire-oxfordshire-time-well-used/",
-"notes": "10am to 3pm, free drop-off from 9am"
+"notes": "10am to 3pm, free drop-off from 9am",
+"checked": "2026-12-30"
 },
 {
 "title": "Barnstorm residential drama and music camp: Hillstorm",
@@ -3772,7 +3975,8 @@ window.EVENTS=[
 "cost": "£414",
 "type": "Holiday camp",
 "url": "https://www.barnstorm.org.uk/sign-up/",
-"notes": "Camping; applications open 1 January 2027 at 10am. Map position approximate"
+"notes": "Camping; applications open 1 January 2027 at 10am. Map position approximate",
+"checked": "2026-12-30"
 },
 {
 "title": "Barnstorm residential drama and music camp: Summerstorm",
@@ -3789,7 +3993,8 @@ window.EVENTS=[
 "cost": "£414",
 "type": "Holiday camp",
 "url": "https://www.barnstorm.org.uk/sign-up/",
-"notes": "Camping; applications open 1 January 2027 at 10am. Map position approximate"
+"notes": "Camping; applications open 1 January 2027 at 10am. Map position approximate",
+"checked": "2026-12-30"
 },
 {
 "title": "Barnstorm residential drama and music camp: Noxstorm",
@@ -3806,7 +4011,8 @@ window.EVENTS=[
 "cost": "£414",
 "type": "Holiday camp",
 "url": "https://www.barnstorm.org.uk/sign-up/",
-"notes": "Camping; applications open 1 January 2027 at 10am. Map position approximate"
+"notes": "Camping; applications open 1 January 2027 at 10am. Map position approximate",
+"checked": "2026-12-30"
 },
 {
 "title": "Sparks animation camp: Easter",
@@ -3823,7 +4029,8 @@ window.EVENTS=[
 "cost": "£325 (£300 booked by 31 December)",
 "type": "Holiday camp",
 "url": "https://sparksarts.co.uk/product/easter-holidays-2027-animation-camp-at-sparks-film-school-bristol/",
-"notes": "9am to 3pm weekdays"
+"notes": "9am to 3pm weekdays",
+"checked": "2026-12-30"
 },
 {
 "title": "Out There forest school holiday club: Easter week 1",
@@ -3840,7 +4047,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://outtherekindergartens.co.uk/forest-school-holiday-club",
-"notes": "Some weekdays only; register first"
+"notes": "Some weekdays only; register first",
+"checked": "2027-01-01"
 },
 {
 "title": "Out There forest school holiday club: Easter week 2",
@@ -3857,7 +4065,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://outtherekindergartens.co.uk/forest-school-holiday-club",
-"notes": "Some weekdays only; register first"
+"notes": "Some weekdays only; register first",
+"checked": "2027-01-01"
 },
 {
 "title": "Out There forest school holiday club: May half term",
@@ -3874,7 +4083,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://outtherekindergartens.co.uk/forest-school-holiday-club",
-"notes": "Some weekdays only; register first"
+"notes": "Some weekdays only; register first",
+"checked": "2027-01-01"
 },
 {
 "title": "Out There forest school holiday club: summer",
@@ -3891,7 +4101,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://outtherekindergartens.co.uk/forest-school-holiday-club",
-"notes": "Some weekdays only; register first"
+"notes": "Some weekdays only; register first",
+"checked": "2027-01-01"
 },
 {
 "title": "Summer Live Series concert: The Pussycat Dolls",
@@ -3908,7 +4119,8 @@ window.EVENTS=[
 "cost": "Paid",
 "type": "Music",
 "url": "https://www.soglos.com/news/the-pussycat-dolls-and-ub40-to-perform-at-gloucester-rugbys-kingsholm-stadium-in-2027/27792/",
-"notes": "Outdoor concert; check the age rules when booking"
+"notes": "Outdoor concert; check the age rules when booking",
+"checked": "2026-12-30"
 },
 {
 "title": "Summer Live Series concert: UB40 featuring Ali Campbell",
@@ -3925,7 +4137,8 @@ window.EVENTS=[
 "cost": "Paid",
 "type": "Music",
 "url": "https://www.soglos.com/news/the-pussycat-dolls-and-ub40-to-perform-at-gloucester-rugbys-kingsholm-stadium-in-2027/27792/",
-"notes": "Outdoor concert; check the age rules when booking"
+"notes": "Outdoor concert; check the age rules when booking",
+"checked": "2026-12-30"
 },
 {
 "title": "Summer Live Series concert: Sugababes, JLS and Sigma",
@@ -3942,7 +4155,8 @@ window.EVENTS=[
 "cost": "Paid",
 "type": "Music",
 "url": "https://www.sixwaysstadium.co.uk/whats-on/events/",
-"notes": "Outdoor concert; check the age rules when booking"
+"notes": "Outdoor concert; check the age rules when booking",
+"checked": "2026-12-30"
 },
 {
 "title": "Summer Live Series concert: 90s line-up with Britpop Classical",
@@ -3959,7 +4173,8 @@ window.EVENTS=[
 "cost": "Paid",
 "type": "Music",
 "url": "https://www.sixwaysstadium.co.uk/whats-on/events/",
-"notes": "Outdoor concert; check the age rules when booking"
+"notes": "Outdoor concert; check the age rules when booking",
+"checked": "2026-12-30"
 },
 {
 "title": "Rugby: British Police v British Army",
@@ -3976,7 +4191,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.sixwaysstadium.co.uk/whats-on/events/",
-"notes": "Evening match; families invited"
+"notes": "Evening match; families invited",
+"checked": "2026-12-30"
 },
 {
 "title": "Rugby: British Police v Royal Air Force",
@@ -3993,7 +4209,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.sixwaysstadium.co.uk/whats-on/events/",
-"notes": "Evening match; families invited"
+"notes": "Evening match; families invited",
+"checked": "2026-12-30"
 },
 {
 "title": "Wychwood Festival",
@@ -4010,7 +4227,8 @@ window.EVENTS=[
 "cost": "Under 10s free",
 "type": "Festival",
 "url": "https://cheltenhamevents.thejockeyclub.co.uk/whats-on/wychwood-festival/",
-"notes": "Family music festival with children's workshops"
+"notes": "Family music festival with children's workshops",
+"checked": "2026-12-30"
 },
 {
 "title": "Festival Trials Day racing",
@@ -4027,7 +4245,8 @@ window.EVENTS=[
 "cost": "Under 18s free with a paying adult",
 "type": "Sport",
 "url": "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "April Meeting racing",
@@ -4044,7 +4263,8 @@ window.EVENTS=[
 "cost": "Under 18s free with a paying adult",
 "type": "Sport",
 "url": "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "October Showcase racing",
@@ -4061,7 +4281,8 @@ window.EVENTS=[
 "cost": "Under 18s free with a paying adult",
 "type": "Sport",
 "url": "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Lancashire (County Championship)",
@@ -4078,7 +4299,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire Women v Derbyshire Falcons Women",
@@ -4095,7 +4317,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 10:30am"
+"notes": "Starts 10:30am",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire Women v Worcestershire Rapids Women",
@@ -4112,7 +4335,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 10:30am"
+"notes": "Starts 10:30am",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Middlesex (County Championship)",
@@ -4129,7 +4353,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Leicestershire (County Championship)",
@@ -4146,7 +4371,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions v Durham",
@@ -4163,7 +4389,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 7pm"
+"notes": "Starts 7pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions Women v Leicestershire Foxes Women",
@@ -4180,7 +4407,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 10:30am"
+"notes": "Starts 10:30am",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions v Glamorgan",
@@ -4197,7 +4425,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 2:30pm"
+"notes": "Starts 2:30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "England A Women v Australia A Women",
@@ -4214,7 +4443,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 6:30pm"
+"notes": "Starts 6:30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions v Somerset",
@@ -4231,7 +4461,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 7pm"
+"notes": "Starts 7pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions Women v Worcestershire Rapids Women",
@@ -4248,7 +4479,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 10:30am"
+"notes": "Starts 10:30am",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions v Worcestershire Rapids",
@@ -4265,7 +4497,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 2:30pm"
+"notes": "Starts 2:30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions v Northamptonshire Steelbacks",
@@ -4282,7 +4515,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 7pm"
+"notes": "Starts 7pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions Women v Middlesex Women",
@@ -4299,7 +4533,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 2:30pm"
+"notes": "Starts 2:30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions Women v Sussex Sharks Women",
@@ -4316,7 +4551,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Lions v Warwickshire Bears",
@@ -4333,7 +4569,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Glamorgan",
@@ -4350,7 +4587,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 2pm"
+"notes": "Starts 2pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire Women v Kent Women",
@@ -4367,7 +4605,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 10:30am"
+"notes": "Starts 10:30am",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Durham",
@@ -4384,7 +4623,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 11am"
+"notes": "Starts 11am",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Northamptonshire (County Championship)",
@@ -4401,7 +4641,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "England v New Zealand: men's one-day international",
@@ -4418,7 +4659,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Starts 10:30am"
+"notes": "Starts 10:30am",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire v Derbyshire (County Championship)",
@@ -4435,7 +4677,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.gloscricket.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Gloucestershire (County Championship)",
@@ -4452,7 +4695,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Derbyshire (County Championship)",
@@ -4469,7 +4713,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Middlesex (County Championship)",
@@ -4486,7 +4731,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Somerset",
@@ -4503,7 +4749,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Warwickshire Bears",
@@ -4520,7 +4767,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Bristol Lions",
@@ -4537,7 +4785,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids Women v Gloucestershire Women",
@@ -4554,7 +4803,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Leicestershire (County Championship)",
@@ -4571,7 +4821,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Yorkshire",
@@ -4588,7 +4839,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Glamorgan",
@@ -4605,7 +4857,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Northamptonshire Steelbacks",
@@ -4622,7 +4875,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids Women v Leicestershire Women",
@@ -4639,7 +4893,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Northamptonshire (County Championship)",
@@ -4656,7 +4911,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Lancashire",
@@ -4673,7 +4929,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Glamorgan",
@@ -4690,7 +4947,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Kent",
@@ -4707,7 +4965,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire Rapids v Northamptonshire Steelbacks",
@@ -4724,7 +4983,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Check start time with the club"
+"notes": "Check start time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Hampshire (County Championship)",
@@ -4741,7 +5001,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Worcestershire v Lancashire (County Championship)",
@@ -4758,7 +5019,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
-"notes": "Four-day match"
+"notes": "Four-day match",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v West Ham United",
@@ -4775,7 +5037,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Bolton Wanderers",
@@ -4792,7 +5055,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Middlesbrough",
@@ -4809,7 +5073,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 8pm"
+"notes": "Kick-off 8pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Southampton",
@@ -4826,7 +5091,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 12.30pm"
+"notes": "Kick-off 12.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Charlton Athletic",
@@ -4843,7 +5109,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 12.30pm"
+"notes": "Kick-off 12.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Birmingham City",
@@ -4860,7 +5127,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 8pm"
+"notes": "Kick-off 8pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v West Bromwich Albion",
@@ -4877,7 +5145,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Queens Park Rangers",
@@ -4894,7 +5163,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Burnley",
@@ -4911,7 +5181,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Preston North End",
@@ -4928,7 +5199,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 7.45pm"
+"notes": "Kick-off 7.45pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol City v Derby County",
@@ -4945,7 +5217,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Rochdale",
@@ -4962,7 +5235,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Shrewsbury Town",
@@ -4979,7 +5253,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 12.30pm"
+"notes": "Kick-off 12.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Fleetwood Town",
@@ -4996,7 +5271,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Crawley Town",
@@ -5013,7 +5289,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Grimsby Town",
@@ -5030,7 +5307,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v York City",
@@ -5047,7 +5325,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Cheltenham Town",
@@ -5064,7 +5343,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Northampton Town",
@@ -5081,7 +5361,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Port Vale",
@@ -5098,7 +5379,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Gillingham",
@@ -5115,7 +5397,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Crewe Alexandra",
@@ -5132,7 +5415,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 7.45pm"
+"notes": "Kick-off 7.45pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Rovers v Oldham Athletic",
@@ -5149,7 +5433,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolrovers.co.uk/fixture/list/34",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears v Bordeaux-Begles",
@@ -5166,7 +5451,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears/fixtures/",
-"notes": "Kick-off 3.15pm"
+"notes": "Kick-off 3.15pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears v Sale Sharks (PREM Cup)",
@@ -5183,7 +5469,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears v Exeter Chiefs",
@@ -5200,7 +5487,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears/fixtures/",
-"notes": "Kick-off 7.45pm"
+"notes": "Kick-off 7.45pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears v Sale Sharks",
@@ -5217,7 +5505,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears v Saracens",
@@ -5234,7 +5523,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears v Bath Rugby",
@@ -5251,7 +5541,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears Women v Loughborough Lightning",
@@ -5268,7 +5559,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears-women/fixtures/",
-"notes": "Kick-off 7.45pm"
+"notes": "Kick-off 7.45pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears Women v Harlequins",
@@ -5285,7 +5577,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears-women/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears Women v Saracens",
@@ -5302,7 +5595,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears-women/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears Women v Trailfinders",
@@ -5319,7 +5613,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears-women/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears Women v Sale Sharks",
@@ -5336,7 +5631,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears-women/fixtures/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Bears Women v Leicester Tigers",
@@ -5353,7 +5649,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolbearsrugby.com/match-centre/teams/bristol-bears-women/fixtures/",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Stade Francais",
@@ -5370,7 +5667,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Kick-off 5.30pm"
+"notes": "Kick-off 5.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Northampton Saints",
@@ -5387,7 +5685,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Kick-off 2pm"
+"notes": "Kick-off 2pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Bristol Bears",
@@ -5404,7 +5703,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Exeter Chiefs",
@@ -5421,7 +5721,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Sale Sharks",
@@ -5438,7 +5739,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Gloucester Rugby",
@@ -5455,7 +5757,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath Rugby v Newcastle Red Bulls",
@@ -5472,7 +5775,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathrugby.com/matches/men/fixtures",
-"notes": "Check kick-off time with the club"
+"notes": "Check kick-off time with the club",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Frome Town",
@@ -5489,7 +5793,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Wimborne Town",
@@ -5506,7 +5811,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Evesham United",
@@ -5523,7 +5829,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Berkhamsted",
@@ -5540,7 +5847,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 7.45pm"
+"notes": "Kick-off 7.45pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Gloucester City",
@@ -5557,7 +5865,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Chichester City",
@@ -5574,7 +5883,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Sholing",
@@ -5591,7 +5901,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Basingstoke Town",
@@ -5608,7 +5919,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Yate Town",
@@ -5625,7 +5937,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bath City v Bracknell Town",
@@ -5642,7 +5955,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bathcity.com/2026-27-fixtures-results/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Leicester Riders",
@@ -5659,7 +5973,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 7.30pm"
+"notes": "Kick-off 7.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Cheshire Phoenix",
@@ -5676,7 +5991,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 7.30pm"
+"notes": "Kick-off 7.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Liverpool",
@@ -5693,7 +6009,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Newcastle Eagles",
@@ -5710,7 +6027,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Sheffield Sharks",
@@ -5727,7 +6045,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 7.30pm"
+"notes": "Kick-off 7.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Caledonia Gladiators",
@@ -5744,7 +6063,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v London Lions",
@@ -5761,7 +6081,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 7.30pm"
+"notes": "Kick-off 7.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Caledonia Gladiators",
@@ -5778,7 +6099,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 7.30pm"
+"notes": "Kick-off 7.30pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Bristol Flyers v Leicester Riders",
@@ -5795,7 +6117,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.bristolflyers.co.uk/match-centre/teams/bristol-flyers/fixtures/",
-"notes": "Kick-off 3pm"
+"notes": "Kick-off 3pm",
+"checked": "2026-12-30"
 },
 {
 "title": "Tyntesfield Wassail",
@@ -5812,7 +6135,8 @@ window.EVENTS=[
 "cost": "Free with admission",
 "type": "Seasonal",
 "url": "https://www.nationaltrust.org.uk/visit/bath-bristol/tyntesfield/events/a927ce7a-81e7-4ce1-858e-25fb43e531a4",
-"notes": "No booking needed"
+"notes": "No booking needed",
+"checked": "2026-12-30"
 },
 {
 "title": "Oldfields Cider Wassail and torchlit procession",
@@ -5824,12 +6148,13 @@ window.EVENTS=[
 "town": "Tenbury Wells",
 "lat": 52.30851,
 "lon": -2.59743,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Over 12s £7 plus fee",
 "type": "Seasonal",
 "url": "https://www.leominstertourism.com/council_events/oldfields-cider-wassail-2027/",
-"notes": "Evening event"
+"notes": "Evening event",
+"checked": "2026-12-30"
 },
 {
 "title": "Snowdrops at Painswick Rococo Garden",
@@ -5841,12 +6166,13 @@ window.EVENTS=[
 "town": "Painswick",
 "lat": 51.79275,
 "lon": -2.19814,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Nature",
 "url": "https://www.rococogarden.org.uk/snowdrops/",
-"notes": "Open daily; closed 31 January"
+"notes": "Open daily; closed 31 January",
+"checked": "2026-12-30"
 },
 {
 "title": "Moreton Show",
@@ -5858,12 +6184,13 @@ window.EVENTS=[
 "town": "Moreton-in-Marsh",
 "lat": 51.99882,
 "lon": -1.73566,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Country show",
 "url": "https://moretonshow.co.uk/",
-"notes": "Agricultural and horse show"
+"notes": "Agricultural and horse show",
+"checked": "2026-12-30"
 },
 {
 "title": "Tewkesbury Medieval Festival",
@@ -5875,12 +6202,13 @@ window.EVENTS=[
 "town": "Tewkesbury",
 "lat": 51.98959,
 "lon": -2.15824,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Free",
 "type": "Festival",
 "url": "https://www.tewkesburymedievalfestival.co.uk/",
-"notes": "Battle re-enactment and market; donations welcome"
+"notes": "Battle re-enactment and market; donations welcome",
+"checked": "2026-12-30"
 },
 {
 "title": "Hanbury Countryside Show",
@@ -5892,12 +6220,13 @@ window.EVENTS=[
 "town": "Hanbury",
 "lat": 52.26884,
 "lon": -2.05275,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Country show",
 "url": "https://www.hanburyshow.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Three Choirs Festival",
@@ -5909,12 +6238,13 @@ window.EVENTS=[
 "town": "Worcester",
 "lat": 52.18873,
 "lon": -2.22081,
-"ages": "8+ (est.)",
-"est": false,
+"ages": "8+",
+"est": true,
 "cost": "Check",
 "type": "Music",
 "url": "https://3choirs.org/",
-"notes": "Choral music; check which concerts suit children"
+"notes": "Choral music; check which concerts suit children",
+"checked": "2026-12-30"
 },
 {
 "title": "Gloucestershire Vintage and Country Extravaganza",
@@ -5926,12 +6256,13 @@ window.EVENTS=[
 "town": "South Cerney",
 "lat": 51.686,
 "lon": -1.921,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Country show",
 "url": "https://www.glosvintageextravaganza.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "Cotswold Show",
@@ -5943,12 +6274,13 @@ window.EVENTS=[
 "town": "Cirencester",
 "lat": 51.72606,
 "lon": -2.04047,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Country show",
 "url": "https://www.cotswoldshow.co.uk/",
-"notes": ""
+"notes": "",
+"checked": "2026-12-30"
 },
 {
 "title": "App-Fest music festival",
@@ -5960,12 +6292,13 @@ window.EVENTS=[
 "town": "Longdon",
 "lat": 52.02536,
 "lon": -2.23875,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Music",
 "url": "https://www.app-fest.co.uk/",
-"notes": "Family and dog friendly"
+"notes": "Family and dog friendly",
+"checked": "2026-12-30"
 },
 {
 "title": "Sunshine Festival",
@@ -5977,12 +6310,13 @@ window.EVENTS=[
 "town": "Upton upon Severn",
 "lat": 52.06111,
 "lon": -2.21513,
-"ages": "All ages (est.)",
-"est": false,
+"ages": "All ages",
+"est": true,
 "cost": "Check",
 "type": "Music",
 "url": "https://www.sunshinefestival.co.uk/",
-"notes": "Music and camping, with a kids zone"
+"notes": "Music and camping, with a kids zone",
+"checked": "2026-12-30"
 },
 {
 "title": "Youth Rangers at Crickley Hill",
@@ -5999,7 +6333,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.gloucestershirewildlifetrust.co.uk/events/2027-01-09-youth-rangers-crickley-hill",
-"notes": "Part of a young rangers programme, check how to book"
+"notes": "Part of a young rangers programme, check how to book",
+"checked": "2027-01-01"
 },
 {
 "title": "Youth Rangers at Robinswood Hill",
@@ -6016,7 +6351,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.gloucestershirewildlifetrust.co.uk/events",
-"notes": "Part of a young rangers programme, check how to book"
+"notes": "Part of a young rangers programme, check how to book",
+"checked": "2027-01-01"
 },
 {
 "title": "Youth Rangers at Robinswood Hill",
@@ -6033,7 +6369,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.gloucestershirewildlifetrust.co.uk/events",
-"notes": "Part of a young rangers programme, check how to book"
+"notes": "Part of a young rangers programme, check how to book",
+"checked": "2027-01-01"
 },
 {
 "title": "Youth Rangers at Crickley Hill",
@@ -6050,7 +6387,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.gloucestershirewildlifetrust.co.uk/events",
-"notes": "Part of a young rangers programme, check how to book"
+"notes": "Part of a young rangers programme, check how to book",
+"checked": "2027-01-01"
 },
 {
 "title": "Youth Rangers at Robinswood Hill",
@@ -6067,7 +6405,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.gloucestershirewildlifetrust.co.uk/events",
-"notes": "Part of a young rangers programme, check how to book"
+"notes": "Part of a young rangers programme, check how to book",
+"checked": "2027-01-01"
 },
 {
 "title": "Easter at Cattle Country",
@@ -6084,7 +6423,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Farm park",
 "url": "https://www.cattlecountry.co.uk/easter",
-"notes": "Daily golden egg hunt; face painting extra"
+"notes": "Daily golden egg hunt; face painting extra",
+"checked": "2027-01-01"
 },
 {
 "title": "Exciting Science",
@@ -6101,7 +6441,8 @@ window.EVENTS=[
 "cost": "£16-£18",
 "type": "Theatre",
 "url": "https://www.exploregloucestershire.co.uk/event/13019/Exciting-Science-at-The-Roses-Theatre/",
-"notes": "Also 14:30"
+"notes": "Also 14:30",
+"checked": "2027-01-01"
 },
 {
 "title": "Musical theatre workshop",
@@ -6118,7 +6459,8 @@ window.EVENTS=[
 "cost": "£16",
 "type": "Workshop",
 "url": "https://www.rosestheatre.org/events/musical-theatre-workshop-age-11-18-y7-13",
-"notes": "Bring a packed lunch"
+"notes": "Bring a packed lunch",
+"checked": "2027-01-01"
 },
 {
 "title": "The Big Batsford Elf Hunt",
@@ -6135,7 +6477,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.primarytimes.co.uk/gloucestershire/listings/the-big-batsford-elf-hunt-602081",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Hobby Drone Day",
@@ -6152,7 +6495,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://aerospacebristol.org/hobby-drone-day",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Model Railway Day",
@@ -6169,7 +6513,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://aerospacebristol.org/model-railway-day",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Vintage Bus Day",
@@ -6186,7 +6531,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://aerospacebristol.org/bristol-vintage-bus-day",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Supersonic Brick Show",
@@ -6203,7 +6549,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://aerospacebristol.org/supersonic-brick-day",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Flight Simulator UK LIVE",
@@ -6220,7 +6567,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://aerospacebristol.org/flight-simulator-uk",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Little Snowy Hare",
@@ -6237,7 +6585,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://tobaccofactorytheatres.com/shows/little-snowy-hare/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Bristol Comic Con",
@@ -6254,7 +6603,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Convention",
 "url": "https://www.creedconventions.com/event/bristol-comic-con-jul-27/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Bristol Comic Con",
@@ -6271,7 +6621,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Convention",
 "url": "https://www.creedconventions.com/event/bristol-comic-con-oct-27/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Story Box for families",
@@ -6288,7 +6639,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://www.bristolmuseums.org.uk/whats-on/m-shed/story-box-for-families/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Toddler Takeover at M Shed",
@@ -6305,7 +6657,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Museum",
 "url": "https://www.bristolmuseums.org.uk/whats-on/m-shed/toddler-takeover/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Scrapstore costume making",
@@ -6322,7 +6675,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Craft",
 "url": "https://www.bristolmuseums.org.uk/whats-on/m-shed/scrapstore-at-m-shed/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Walking with The Snowman trail",
@@ -6339,7 +6693,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Trail",
 "url": "https://www.visitbath.co.uk/whats-on/walking-with-the-snowman-trail-p4064493",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Dinosaur World Live",
@@ -6356,7 +6711,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/dinosaur-world-live/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Adventures in Hundred Acre Wood",
@@ -6373,7 +6729,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.theatreroyal.org.uk/events/adventures-in-hundred-acre-wood/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Bowood's Halloween Adventures",
@@ -6390,7 +6747,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://bowood.org/event/bowoods-halloween-adventure/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Mark Watson: Tries To Impress Children",
@@ -6407,7 +6765,8 @@ window.EVENTS=[
 "cost": "From £19",
 "type": "Show",
 "url": "https://trafalgartickets.com/swindon-theatres/en-GB/event/comedy/mark-watson-tries-to-impress-children-for-some-reason-tickets",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Easter Eggstravaganza",
@@ -6424,7 +6783,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Seasonal",
 "url": "https://www.wmsp.co.uk/easter-eggstravaganza",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Bubble Show",
@@ -6441,7 +6801,8 @@ window.EVENTS=[
 "cost": "£10-£12",
 "type": "Theatre",
 "url": "https://www.visitmonmouthshire.com/whats-on/the-bubble-show-p2726261",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Effie the Elf's activity bags",
@@ -6458,7 +6819,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Craft",
 "url": "https://www.museumsworcestershire.org.uk/events/effie-the-elfs-bags-of-fun-mischief/",
-"notes": "Closed Mondays"
+"notes": "Closed Mondays",
+"checked": "2027-01-01"
 },
 {
 "title": "Snowdrop Secrets half term",
@@ -6475,7 +6837,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Nature",
 "url": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/newark-park/events/ed89bbb1-fff5-4fc8-b072-29ab88d8ffaf",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Brock's Mill (family drama)",
@@ -6492,7 +6855,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Theatre",
 "url": "https://www.rsc.org.uk/brocks-mill",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Gecko Cricket February half term camp",
@@ -6509,7 +6873,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Holiday camp",
 "url": "https://geckocricket.com/",
-"notes": "10am to 3pm, free drop-off from 9am"
+"notes": "10am to 3pm, free drop-off from 9am",
+"checked": "2027-01-01"
 },
 {
 "title": "Colesbourne snowdrop open weekend",
@@ -6526,7 +6891,8 @@ window.EVENTS=[
 "cost": "£15.50; school-age children free",
 "type": "Nature",
 "url": "https://www.colesbournegardens.org.uk/snowdrop-open-days/",
-"notes": "Gates 11am, last entry 4pm; book ahead"
+"notes": "Gates 11am, last entry 4pm; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Colesbourne snowdrop open weekend",
@@ -6543,7 +6909,8 @@ window.EVENTS=[
 "cost": "£15.50; school-age children free",
 "type": "Nature",
 "url": "https://www.colesbournegardens.org.uk/snowdrop-open-days/",
-"notes": "Gates 11am, last entry 4pm; book ahead"
+"notes": "Gates 11am, last entry 4pm; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Colesbourne snowdrop open weekend",
@@ -6560,7 +6927,8 @@ window.EVENTS=[
 "cost": "£15.50; school-age children free",
 "type": "Nature",
 "url": "https://www.colesbournegardens.org.uk/snowdrop-open-days/",
-"notes": "Gates 11am, last entry 4pm; book ahead"
+"notes": "Gates 11am, last entry 4pm; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Colesbourne snowdrop open weekend",
@@ -6577,7 +6945,8 @@ window.EVENTS=[
 "cost": "£15.50; school-age children free",
 "type": "Nature",
 "url": "https://www.colesbournegardens.org.uk/snowdrop-open-days/",
-"notes": "Gates 11am, last entry 4pm; book ahead"
+"notes": "Gates 11am, last entry 4pm; book ahead",
+"checked": "2027-01-01"
 },
 {
 "title": "Wassailing at Hayles",
@@ -6594,7 +6963,8 @@ window.EVENTS=[
 "cost": "Free",
 "type": "Community",
 "url": "https://www.haylesfruitfarm.co.uk/whats-on-details/wassailing",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Apple Tree Wassail at The Folk",
@@ -6611,7 +6981,8 @@ window.EVENTS=[
 "cost": "Pay what you can (suggested £4 adults)",
 "type": "Community",
 "url": "https://www.visitgloucester.co.uk/whats-on/apple-tree-wassail-at-the-folk-p4095693",
-"notes": "Children's craft activities"
+"notes": "Children's craft activities",
+"checked": "2027-01-01"
 },
 {
 "title": "Kingswood Wassail",
@@ -6628,7 +6999,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Community",
 "url": "https://www.kingswood-tc.gov.uk/council_events/wassail/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Richard Jefferies Museum Wassail",
@@ -6645,7 +7017,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Community",
 "url": "https://ciderguide.co.uk/wassail",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Cheltenham Music Festival",
@@ -6662,7 +7035,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Festival",
 "url": "https://www.cheltenhamfestivals.org/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "A Dragon's Tale",
@@ -6679,7 +7053,8 @@ window.EVENTS=[
 "cost": "£9",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/a-dragons-tale/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Winnie the Pooh",
@@ -6696,7 +7071,8 @@ window.EVENTS=[
 "cost": "£9",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/winnie-the-pooh/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Junior Youth Theatre: Peter Pan",
@@ -6713,7 +7089,8 @@ window.EVENTS=[
 "cost": "£16-£18",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/junior-youth-theatre-peter-pan-2027/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Little Mermaid Kids",
@@ -6730,7 +7107,8 @@ window.EVENTS=[
 "cost": "£11-£14",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/laura-gale-dance-drama-the-little-mermaid-kids/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Ugly Duckling",
@@ -6747,7 +7125,8 @@ window.EVENTS=[
 "cost": "£9",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/the-ugly-duckling/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "The Witch Who Couldn't Sleep",
@@ -6764,7 +7143,8 @@ window.EVENTS=[
 "cost": "£9",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/the-witch-who-couldnt-sleep/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Zog and The Flying Doctors",
@@ -6781,7 +7161,8 @@ window.EVENTS=[
 "cost": "£19-£21",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/zog-and-the-flying-doctors/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Goldilocks",
@@ -6798,7 +7179,8 @@ window.EVENTS=[
 "cost": "£11.50-£12.50",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/goldilocks-2027/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Aladdin (pantomime), Christmas 2027",
@@ -6815,7 +7197,8 @@ window.EVENTS=[
 "cost": "£12.50-£34",
 "type": "Theatre",
 "url": "https://courtyard.org.uk/events/aladdin-2027/",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Disney Princess: The Concert",
@@ -6832,7 +7215,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Music",
 "url": "https://www.bathboxoffice.org.uk/whats-on/disney-princess-the-concert-18n6",
-"notes": "Also 19:00"
+"notes": "Also 19:00",
+"checked": "2027-01-01"
 },
 {
 "title": "Cirque: The Greatest Show",
@@ -6849,7 +7233,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://www.bathboxoffice.org.uk/whats-on/cirque-the-greatest-show-bnrd",
-"notes": "Also 18:00"
+"notes": "Also 18:00",
+"checked": "2027-01-01"
 },
 {
 "title": "Big Family Concert (Fulltone Symphony Orchestra)",
@@ -6866,7 +7251,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Music",
 "url": "https://www.bathboxoffice.org.uk/whats-on/big-family-concert-r2wk",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Fun For Little Ones: a tribute to Ms Rachel",
@@ -6883,7 +7269,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://www.bathboxoffice.org.uk/whats-on/fun-for-little-ones-blpd",
-"notes": "Under 12 months free"
+"notes": "Under 12 months free",
+"checked": "2027-01-01"
 },
 {
 "title": "Hamza Yassin: My Life Behind the Lens",
@@ -6900,7 +7287,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://www.bathboxoffice.org.uk/the-forum-5pnz",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Science Museum Live: The Space Explorers Academy",
@@ -6917,7 +7305,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://www.bathboxoffice.org.uk/the-forum-5pnz",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "WWDF: To Boldly Go (dance)",
@@ -6934,7 +7323,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Show",
 "url": "https://www.bathboxoffice.org.uk/the-forum-5pnz",
-"notes": ""
+"notes": "",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Exeter Chiefs",
@@ -6951,7 +7341,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Trailfinders Women",
@@ -6968,7 +7359,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Sale Sharks",
@@ -6985,7 +7377,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Harlequins",
@@ -7002,7 +7395,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Bristol Bears",
@@ -7019,7 +7413,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Leicester Tigers",
@@ -7036,7 +7431,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 },
 {
 "title": "Women's rugby: Gloucester-Hartpury v Saracens",
@@ -7053,7 +7449,8 @@ window.EVENTS=[
 "cost": "",
 "type": "Sport",
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
-"notes": "Check kick-off time"
+"notes": "Check kick-off time",
+"checked": "2027-01-01"
 }
 ];
 window.PLACES=[
