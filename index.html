@@ -420,8 +420,11 @@ const picker = flatpickr('#range', {mode:'range', minDate:TODAY, altInput:true, 
 
 const narrow = matchMedia('(max-width:800px)');
 const PEEK = 150;
-// On touch screens a pinch stays at the zoom it ends on: rounding to a whole level moves the spot under the fingers.
-const map = L.map('map', {zoomSnap:matchMedia('(any-pointer:coarse)').matches ? 0 : 1}).setView(home ? [home.lat, home.lon] : CENTRE, 10);
+const map = L.map('map').setView(home ? [home.lat, home.lon] : CENTRE, 10);
+// A pinch stays at the zoom it ends on: rounding to a whole level moves the spot under the fingers. The mouse
+// wheel keeps whole levels, or each notch zooms little more than half as far. Touch laptops use both.
+for (const [type, snap] of [['touchstart', 0], ['wheel', 1]])
+  map.getContainer().addEventListener(type, () => { map.options.zoomSnap = snap; }, {capture:true, passive:true});
 // OpenStreetMap's own tile server refuses requests that don't say which page they're for, and some browser
 // privacy settings leave that out. On this PC serve.py fetches those images for us. Online there is no
 // relay, so the map comes from OpenFreeMap (same OpenStreetMap data, no key, no Referer needed).
