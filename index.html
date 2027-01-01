@@ -109,6 +109,13 @@ body.picking #map{cursor:crosshair}
   #controls{gap:8px}
   #head{padding:10px 16px 6px}
 }
+/* On a computer the category buttons fold away, to leave room for the list. */
+@media (min-width:801px){
+  body:not(.cats) #types{display:none}
+  #toolbar{order:1}
+  #typeslot{order:2}
+}
+@media (max-width:800px){ #btnCats{display:none} }
 #title{display:inline-flex;align-items:center;gap:4px}
 .help{border:0;background:none;padding:0;width:34px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
 #helpbox{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow-y:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0 20px 14px;font-size:14px}
@@ -199,6 +206,7 @@ body.typed #when{opacity:.45}
   </div>
       <div id="typeslot"><div id="chips" title="Click to hide or show. Double-click to show only that one."><div class="row" id="kinds" aria-label="Events, places or both"></div><div class="row" id="types" aria-label="Categories shown: tap one to hide it, double-click to show only that one"></div></div></div>
       <div class="row" id="toolbar">
+        <button id="btnCats" aria-expanded="false" aria-controls="types">Categories</button>
         <button id="btnMore" aria-expanded="false">More filters</button>
         <button id="btnFav" aria-pressed="false" title="Show only the things you have starred">&#9733; Favourites</button>
         <button id="btnHome" aria-expanded="false">Set home</button>
@@ -245,7 +253,7 @@ body.typed #when{opacity:.45}
     <li><b>Indoors</b> and <b>Outdoors</b> also hide events whose setting we don't know.</li>
     <li>Choose dates with the quick buttons or your own range. On a phone, tap the date bar or <b>Filters</b>.</li>
     <li>Search by name, venue, town or category. It looks across all upcoming dates; category and other filters still apply.</li>
-    <li>Tap a category to hide it. Double-tap to show only that one. <b>All</b> switches them all on or off.</li>
+    <li>Tap a category to hide it. Double-tap to show only that one. <b>All</b> switches them all on or off. On a computer, press <b>Categories</b> to see them.</li>
     <li>Filter by age, distance, free entry and more under <b>Filters</b> or <b>More filters</b>.</li>
   </ul>
   <h3>Map and list</h3>
@@ -554,6 +562,7 @@ function render() {
   document.body.classList.toggle('typed', !!S.q);
   for (const b of $('when').querySelectorAll('[data-w]')) { b.hidden = over(b.dataset.w); b.setAttribute('aria-pressed', b.dataset.w === S.w); }
   for (const b of $('types').children) b.setAttribute('aria-pressed', b.dataset.g ? !hide.split('|').includes(b.dataset.g) : !hide);
+  catsLabel();
   for (const b of $('durs').querySelectorAll('button')) b.setAttribute('aria-pressed', S.dur.split('|').includes(b.dataset.d));
 
   const events = !showEvents() ? [] : filtered(from, to).sort((a,b) => (a.start < firstDay(from) ? firstDay(from) : a.start).localeCompare(b.start < firstDay(from) ? firstDay(from) : b.start)
@@ -866,6 +875,18 @@ $('btnFilters').addEventListener('click', () => showFilters(true));
 $('closeFilters').addEventListener('click', () => showFilters(false));
 $('apply').addEventListener('click', () => showFilters(false));
 document.querySelector('[data-reset]').addEventListener('click', () => $('reset').click());
+// The button says how many categories are switched off, so a folded list can't hide that.
+function catsLabel() {
+  const open = document.body.classList.contains('cats');
+  const off = [...$('types').children].filter(b => b.dataset.g && S.hide.split('|').includes(b.dataset.g)).length;
+  $('btnCats').textContent = `Categories${off ? ` · ${off} off` : ''} ${open ? '\u25B4' : '\u25BE'}`;
+  $('btnCats').setAttribute('aria-expanded', open);
+}
+$('btnCats').addEventListener('click', () => {
+  const open = document.body.classList.toggle('cats'); catsLabel();
+  try { localStorage.setItem('radar.cats', open ? '1' : ''); } catch {}
+});
+try { document.body.classList.toggle('cats', !!localStorage.getItem('radar.cats')); } catch {}
 $('btnMore').addEventListener('click', () => $('btnMore').setAttribute('aria-expanded', document.body.classList.toggle('more')));
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.classList.contains('filters')) showFilters(false); });
 narrow.addEventListener('change', () => { showFilters(false); snap('peek'); map.invalidateSize(); });
