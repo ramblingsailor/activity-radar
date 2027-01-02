@@ -1,4 +1,4 @@
-window.BUILT="2027-01-01";
+window.BUILT="2027-01-02";
 window.EVENTS=[
 {
 "title": "Hands-On History: Toys Through Time",
@@ -1114,24 +1114,6 @@ window.EVENTS=[
 "type": "Animals",
 "url": "https://sudeleycastle.co.uk/events",
 "notes": "",
-"checked": "2027-01-01"
-},
-{
-"title": "New Year's Day Birding",
-"start": "2027-01-01",
-"end": "2027-01-01",
-"time": "",
-"until": "",
-"venue": "WWT Slimbridge",
-"town": "Slimbridge",
-"lat": 51.7409,
-"lon": -2.40174,
-"ages": "5+",
-"est": true,
-"cost": "",
-"type": "Nature",
-"url": "https://www.wwt.org.uk/wetland-centres/slimbridge/whats-on/events",
-"notes": "Site closes 3pm on 1 Jan (weather)",
 "checked": "2027-01-01"
 },
 {
@@ -3169,24 +3151,6 @@ window.EVENTS=[
 "checked": "2026-12-29"
 },
 {
-"title": "Gloucester Rugby v Bristol Bears",
-"start": "2027-01-01",
-"end": "2027-01-01",
-"time": "",
-"until": "",
-"venue": "Kingsholm Stadium",
-"town": "Gloucester",
-"lat": 51.87155,
-"lon": -2.24291,
-"ages": "4+",
-"est": true,
-"cost": "",
-"type": "Sport",
-"url": "https://www.soglos.com/feature/sport/heres-when-you-can-cheer-on-the-cherry-and-whites-in-the-2026-27-season/27430/",
-"notes": "Check kick-off time with the club",
-"checked": "2026-12-30"
-},
-{
 "title": "Gloucester Rugby v DHL Stormers",
 "start": "2027-01-09",
 "end": "2027-01-09",
@@ -5020,24 +4984,6 @@ window.EVENTS=[
 "type": "Sport",
 "url": "https://wccc.co.uk/fixtures/",
 "notes": "Four-day match",
-"checked": "2026-12-30"
-},
-{
-"title": "Bristol City v West Ham United",
-"start": "2027-01-01",
-"end": "2027-01-01",
-"time": "",
-"until": "",
-"venue": "Ashton Gate Stadium",
-"town": "Bristol",
-"lat": 51.43986,
-"lon": -2.62034,
-"ages": "5+",
-"est": true,
-"cost": "",
-"type": "Sport",
-"url": "https://www.bcfc.co.uk/match-centre/teams/bristol-city/fixtures/",
-"notes": "Kick-off 3pm",
 "checked": "2026-12-30"
 },
 {
@@ -7451,6 +7397,24 @@ window.EVENTS=[
 "url": "https://www.soglos.com/feature/sport/gloucester-hartpury-2026-27-home-and-away-fixtures/27421/",
 "notes": "Check kick-off time",
 "checked": "2027-01-01"
+},
+{
+"title": "Young Engineers demo class: engineering, coding and robotics",
+"start": "2027-01-16",
+"end": "2027-01-16",
+"time": "10:00",
+"until": "12:00",
+"venue": "Wheatpieces Community Centre",
+"town": "Tewkesbury",
+"lat": 51.98095,
+"lon": -2.14142,
+"ages": "4-12",
+"est": false,
+"cost": "£1",
+"type": "Workshop",
+"url": "https://worcester.young-engineers.co.uk/ye_product/tewkesbury-9th-jan-2027-demo/",
+"notes": "One-off demo session; register on the organiser's page",
+"checked": "2027-01-02"
 }
 ];
 window.PLACES=[
@@ -7660,7 +7624,7 @@ window.PLACES=[
 "setting": "Indoor & outdoor",
 "url": "https://www.wwt.org.uk/wetland-centres/slimbridge",
 "notes": "Wetland birds and play areas",
-"events": 4,
+"events": 3,
 "lat": 51.7409,
 "lon": -2.40174
 },
