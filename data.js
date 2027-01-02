@@ -7415,6 +7415,42 @@ window.EVENTS=[
 "url": "https://worcester.young-engineers.co.uk/ye_product/tewkesbury-9th-jan-2027-demo/",
 "notes": "One-off demo session; register on the organiser's page",
 "checked": "2027-01-02"
+},
+{
+"title": "Young Engineers demo class: engineering, coding and robotics",
+"start": "2027-01-09",
+"end": "2027-01-09",
+"time": "11:00",
+"until": "13:00",
+"venue": "Oakenshaw Community Centre",
+"town": "Redditch",
+"lat": 52.28311,
+"lon": -1.93768,
+"ages": "4-12",
+"est": false,
+"cost": "£1",
+"type": "Workshop",
+"url": "https://worcester.young-engineers.co.uk/ye_product/redditch-mechanical-engineering-coding-robotics-ages-4-12-demo/",
+"notes": "One-off demo session; register on the organiser's page",
+"checked": "2027-01-02"
+},
+{
+"title": "Young Engineers demo class: engineering, coding and robotics",
+"start": "2027-01-09",
+"end": "2027-01-09",
+"time": "10:00",
+"until": "12:00",
+"venue": "Simply Limitless",
+"town": "Kidderminster",
+"lat": 52.3825,
+"lon": -2.24874,
+"ages": "4-12",
+"est": false,
+"cost": "£1",
+"type": "Workshop",
+"url": "https://worcester.young-engineers.co.uk/ye_product/kidderminster-9th-weekly-demo/",
+"notes": "One-off demo session; register on the organiser's page",
+"checked": "2027-01-02"
 }
 ];
 window.PLACES=[
